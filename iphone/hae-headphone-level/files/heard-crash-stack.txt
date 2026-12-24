@@ -1,0 +1,58 @@
+Sanitized excerpt - heard crash report
+=====================================
+
+Source: 7 crash reports from 2025-11-18 15:58:03 to 16:14:55 (+0800),
+        iOS 18.7 (22H20). Identifiers (UDID, boot session, incident ID,
+        crash reporter key, pids) removed; only the failure shape is kept.
+
+Process:        heard
+Path:           /System/Library/PrivateFrameworks/HearingCore.framework/heard
+Coalition:      com.apple.accessibility.heard
+Exception:      EXC_CRASH
+Signal:         SIGABRT
+Termination:    Abort trap: 6
+Additional:     libsystem_c.dylib: abort() called
+consecutiveCrashCount: 14 (first report) -> 20 (last report)
+Uptime at crash: 64 s (first report)
+
+Triggered thread queue: NSManagedObjectContext
+
+lastExceptionBacktrace (28 frames, all seven reports share the same stack):
+
+ 0  CoreFoundation        __exceptionPreprocess + 164
+ 1  libobjc.A.dylib       objc_exception_throw + 88
+ 2  CoreData              _PFFaultHandlerLookupRow + 3132
+ 3  CoreData              _PF_FulfillDeferredFault + 200
+ 4  CoreData              _pvfk_header + 176
+ 5  CoreData              _sharedIMPL_pvfk_core + 32
+ 6  CoreData              __85-[PFCloudKitMetadataModelMigrator checkForRecordMetadataZoneCorruptionInStore:error:]_block_invoke_2 + 216
+ 7  CoreData              +[_PFRoutines efficientlyEnumerateManagedObjectsInFetchRequest:usingManagedObjectContext:andApplyBlock:] + 420
+ 8  CoreData              __85-[PFCloudKitMetadataModelMigrator checkForRecordMetadataZoneCorruptionInStore:error:]_block_invoke + 480
+ 9  CoreData              developerSubmittedBlockToNSManagedObjectContextPerform + 228
+10  libdispatch.dylib     _dispatch_client_callout + 16
+11  libdispatch.dylib     _dispatch_lane_barrier_sync_invoke_and_complete + 56
+12  CoreData              -[NSManagedObjectContext performBlockAndWait:] + 308
+13  CoreData              -[PFCloudKitMetadataModelMigrator checkAndPerformMigrationIfNecessary:] + 740
+14  CoreData              +[PFCloudKitMetadataModel checkAndRepairSchemaOfStore:withManagedObjectContext:error:] + 224
+15  CoreData              __56-[PFCloudKitSetupAssistant _checkAndInitializeMetadata:]_block_invoke + 248
+16  CoreData              -[PFCloudKitStoreMonitor performBlock:] + 92
+17  CoreData              -[PFCloudKitSetupAssistant _initializeCloudKitForObservedStore:andNoteMetadataInitialization:] + 276
+18  CoreData              __52-[NSCloudKitMirroringDelegate _performSetupRequest:]_block_invoke + 496
+19  CoreData              __92-[NSCloudKitMirroringDelegate _openTransactionWithLabel:assertionLabel:andExecuteWorkBlock:]_block_invoke + 72
+20  libdispatch.dylib     _dispatch_call_block_and_release + 32
+21  libdispatch.dylib     _dispatch_client_callout + 16
+22  libdispatch.dylib     _dispatch_lane_serial_drain + 740
+23  libdispatch.dylib     _dispatch_lane_invoke + 440
+24  libdispatch.dylib     _dispatch_root_queue_drain_deferred_wlh + 292
+25  libdispatch.dylib     _dispatch_workloop_worker_thread + 540
+26  libsystem_pthread.dylib  _pthread_wqthread + 292
+27  libsystem_pthread.dylib  start_wqthread + 8
+
+What this means
+---------------
+heard crashes while NSCloudKitMirroringDelegate performs its setup and the
+CoreData/CloudKit metadata migrator checks the store for record-metadata-zone
+corruption. The store being opened is com.apple.personalaudio.sqlite, restored
+from a newer iOS backup. The migration throws, the exception is not caught, and
+abort() is called - so heard never reaches the point where it would publish the
+headphone level to Control Center.

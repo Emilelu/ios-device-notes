@@ -1,0 +1,53 @@
+Pre-fix store notes
+===================
+
+Path:  /private/var/mobile/Library/Accessibility/com.apple.personalaudio.sqlite
+Size:  1,351,680 bytes (plus -shm 32,768 bytes and -wal 4,173,592 bytes)
+PRAGMA integrity_check: ok
+
+CoreData metadata
+-----------------
+- NSStoreModelVersionHashes: PersonalAudioSettings
+- NSPersistenceFrameworkVersion: 1448
+
+Tables (21)
+-----------
+ACHANGE, ANSCKDATABASEMETADATA, ANSCKEVENT, ANSCKEXPORTEDOBJECT,
+ANSCKEXPORTMETADATA, ANSCKEXPORTOPERATION, ANSCKHISTORYANALYZERSTATE,
+ANSCKIMPORTOPERATION, ANSCKIMPORTPENDINGRELATIONSHIP, ANSCKMETADATAENTRY,
+ANSCKMIRROREDRELATIONSHIP, ANSCKRECORDMETADATA, ANSCKRECORDZONEMETADATA,
+ANSCKRECORDZONEMOVERECEIPT, ANSCKRECORDZONEQUERY, ATRANSACTION,
+ATRANSACTIONSTRING, ZPERSONALAUDIOSETTINGS, Z_METADATA, Z_MODELCACHE,
+Z_PRIMARYKEY
+
+Selected row counts
+-------------------
+- ZPERSONALAUDIOSETTINGS: 1
+- ANSCKRECORDMETADATA: 1
+- ANSCKMETADATAENTRY: 8
+- ATRANSACTION: 27
+
+CloudKit metadata entries include
+---------------------------------
+- PFCloudKitMetadataModelMigratorMigrationBeganCommitKey = 1
+- PFCloudKitMetadataNeedsMetadataMigrationKey = 0
+- PFCloudKitMetadataFrameworkVersionKey = 1448
+(history token and CloudKit identity record name omitted)
+
+Duplicate entity names in Z_PRIMARYKEY
+--------------------------------------
+- NSCKRecordZoneMetadata: 17012, 17015
+- NSCKRecordZoneMoveReceipt: 17013, 17017
+- NSCKRecordZoneQuery: 17014, 17018
+
+Why this matters
+----------------
+The duplicate rows are a signature of a CoreData model migration. They are not
+proof on their own - the same duplicates exist in avatars.db and
+com.apple.RTTTranscripts.sqlite on iOS 18.7 - but this is the store that heard
+opens at launch, and the crash stack is entirely inside the CloudKit metadata
+migration for this store.
+
+The file is logically incompatible, not physically corrupt: integrity_check
+passes, and the backup metadata shows the file being touched on almost every
+boot before the crash.
