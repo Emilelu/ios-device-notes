@@ -60,6 +60,22 @@ No SQL repair or data surgery was involved; the rebuilt store uses the current m
 - A second reboot kept `heard` running.
 - The `.bak` copies were deleted after verification, so the device now contains only the live store.
 
+## Other diagnostics checked
+
+- A Preferences watchdog report (`bug_type` 509, 2025-11-18 22:23) records `Failed to terminate gracefully after 5.0s` and a launchd thread named `accessibility.heard throttled after SIGABRT` — heard had just aborted and launchd was throttling its relaunch.
+- A stackshot (`bug_type` 288, reason `Potential CM database inconsistency, time jump`) captured `heard` on `SQLQueue ... for com.apple.personalaudio.sqlite`.
+- Every local backup was iOS 18.7; their `DiagnosticReports` contained only the seven heard reports above — no panic, jetsam or spindump. Other crash directories on the device belong to third-party app containers and are unrelated.
+- Timeline artifacts seen while checking (not the cause): `com.apple.healthd.plist.bak` carried `databaseObliterated` on 2025-11-18; `com.apple.health.shared.plist.bak` carried an OS update record from 2026-06-01, a trace of the 26 → 18.7 downgrade.
+
+Live log channels were not usable on this host: `syslog live`, `os_trace_relay`, `crash ls` / `crash pull` and `crashreportcopymobile` were all rejected by usbmuxd (`Connect request ... Number 3`), including over the RSD userspace tunnel. Crash reports were read from a local backup's `Manifest.db` (`SysSharedContainerDomain-systemgroup.com.apple.osanalytics` → `DiagnosticReports`); process liveness was checked with `dvt proclist`.
+
+## Lessons
+
+- Establish the failure mode from evidence (crash reports, process liveness) before tuning any setting. The first hypothesis here (missing HAE keys) was wrong — the daemon was not running at all.
+- A single good reading after a change is not proof: one measurement looked correct and was not reproducible. Repeat before declaring a fix.
+- After two rounds with no progress, switch evidence sources instead of retrying the same knob.
+- Reboot to test launch-time daemons; a process that survives a `kill` proves nothing about boot.
+
 ## What did not work (do not adopt)
 
 - Tuning the coreaudio HAE accumulation keys (`fast5`–`fast9` variants): the card either stayed at 0 dB or froze. These files are not included here.
@@ -85,6 +101,7 @@ Prerequisites: a full-disk read/write file browser ([lara via Sideloadly](../../
 
 - `files/heard-crash-stack.txt` — sanitized excerpt of a `heard` crash report (key fields and frames; identifiers removed).
 - `files/personaudio-sqlite-notes.txt` — sanitized observations from the pre-fix store.
+- `files/other-diagnostics-notes.txt` — sanitized notes on the Preferences watchdog report, the stackshot and the backup scan.
 - `files/measure_headphone_level.py` — automation used to play audio, open the Hearing panel and sample screenshots while changing volume (sanitized; set `DEVICE_UDID`).
 - [`shared/tools/device_ui.py`](../../shared/tools/device_ui.py) — small `pymobiledevice3` HID/screenshot helper used for taps, long-press, drags and screenshots (sanitized; set `DEVICE_UDID`).
 - `files/hae-level-49db.jpg` — cropped Hearing panel showing the card at 49 dB.

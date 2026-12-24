@@ -1,0 +1,40 @@
+Other diagnostics checked (sanitized)
+=====================================
+
+Beyond the seven heard crash reports (bug_type 309), two system reports in the
+backups corroborate the root cause. No panic, jetsam or spindump reports were
+found; the remaining crash directories on the device belong to third-party app
+containers (Heimdallr / Crashpad / necrash / RaftMonitor) and are unrelated.
+
+1) Preferences watchdog report (bug_type 509, 2025-11-18 22:23:10 +0800)
+   - Process: Preferences (Settings), same iOS build as the crash burst.
+   - Termination: "Failed to terminate gracefully after 5.0s",
+     WatchdogEvent: process-exit.
+   - Corroborating detail: launchd had a thread named
+     "accessibility.heard throttled after SIGABRT" - heard had just aborted
+     and launchd was throttling its relaunch.
+
+2) Stackshot (bug_type 288, 2026-12-23 20:38:58 +0800)
+   - Trigger: locationd, reason "Potential CM database inconsistency, time jump".
+   - Captured heard with a thread on queue
+     "SQLQueue ... for com.apple.personalaudio.sqlite" (TH_RUN), directly
+     tying heard to the personalaudio store.
+
+Backup scan
+-----------
+- All local backups were iOS 18.7.
+- Their DiagnosticReports contained only the seven heard reports
+  (consecutiveCrashCount 14 -> 20).
+- Timeline artifacts observed while checking (not the cause):
+  com.apple.healthd.plist.bak carried databaseObliterated on 2025-11-18;
+  com.apple.health.shared.plist.bak carried an OS update record from
+  2026-06-01, a trace of the 26 -> 18.7 downgrade.
+
+How the evidence was collected
+------------------------------
+Live log channels were not usable on this host: syslog live, os_trace_relay,
+crash ls / crash pull and crashreportcopymobile were all rejected by usbmuxd
+("Connect request ... Number 3"), including over the RSD userspace tunnel.
+Crash reports were therefore read from a local backup's Manifest.db
+(SysSharedContainerDomain-systemgroup.com.apple.osanalytics ->
+DiagnosticReports); process liveness was checked with dvt proclist.
