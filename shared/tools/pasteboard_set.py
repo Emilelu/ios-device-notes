@@ -28,4 +28,6 @@ async def main(text: str) -> None:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        raise SystemExit('usage: DEVICE_UDID=<UDID> python pasteboard_set.py "<text>"')
     asyncio.run(main(sys.argv[1]))

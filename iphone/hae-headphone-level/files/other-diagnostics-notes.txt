@@ -23,6 +23,7 @@ containers (Heimdallr / Crashpad / necrash / RaftMonitor) and are unrelated.
 Backup scan
 -----------
 - All local backups were iOS 18.7.
+- The iOS 26 backup itself was not present on this machine.
 - Their DiagnosticReports contained only the seven heard reports
   (consecutiveCrashCount 14 -> 20).
 - Timeline artifacts observed while checking (not the cause):

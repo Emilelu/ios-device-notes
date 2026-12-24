@@ -2,6 +2,12 @@
 
 iOS 17+ developer commands (`pymobiledevice3 developer dvt ...`, including `proclist` and `launch`) need the personalized Developer Disk Image mounted. This applies to every task on every device; do it first, and redo it after every reboot.
 
+## Prerequisites
+
+```powershell
+pip install pymobiledevice3
+```
+
 ## Mount
 
 ```powershell
@@ -12,7 +18,13 @@ python -m pymobiledevice3 mounter auto-mount
 or explicitly:
 
 ```powershell
-python -m pymobiledevice3 mounter auto-mount --udid <UDID>
+python -m pymobiledevice3 --udid <UDID> mounter auto-mount
+```
+
+Or run the helper script (mount + list), from the repo root:
+
+```powershell
+shared/ddi-mount/files/mount_ddi.ps1 -Udid <UDID>
 ```
 
 First run downloads the personalized image for the connected device/OS into:
@@ -62,3 +74,4 @@ The mount is not persistent. After every reboot run `mounter auto-mount` again b
 ## Files
 
 - `files/ddi-mount-example.txt` — sanitized example of the mount log and cache contents (no digests/nonces).
+- `files/mount_ddi.ps1` — mount the personalized DDI for a given UDID and print `mounter list`.

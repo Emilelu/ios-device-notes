@@ -17,9 +17,12 @@ Reusable helper scripts for driving an iPhone over `pymobiledevice3`. All take t
 ## Examples
 
 ```powershell
+cd shared/tools
 $env:DEVICE_UDID = '<UDID>'
 python device_ui.py "unlock" "shot cur.png" "shrink cur.png"
 python device_ui.py "drag 0.93 0.015 0.93 0.55" "sleep 1" "shot cc.png"
 python pasteboard_set.py "com.apple.personalaudio.sqlite.bak"
 python ocr_locate.py shots/cc.png jpn+eng
 ```
+
+Screenshots and shrunk previews go to `shots/` in the current directory (gitignored).

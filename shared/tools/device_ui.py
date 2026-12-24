@@ -89,12 +89,13 @@ async def main(commands):
                 print("unlock seq")
             elif op == "shrink":
                 im = cv2.imread(os.path.join(SHOTS, a[1]))
+                out = os.path.splitext(a[1])[0] + "_s.jpg"
                 cv2.imwrite(
-                    os.path.join(SHOTS, a[1].replace(".png", "_s.jpg")),
+                    os.path.join(SHOTS, out),
                     cv2.resize(im, (450, 974)),
                     [int(cv2.IMWRITE_JPEG_QUALITY), 85],
                 )
-                print("shrunk")
+                print("shrunk", out)
             else:
                 raise SystemExit(f"unknown command: {cmd}")
     finally:
