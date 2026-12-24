@@ -33,6 +33,19 @@ Sideloadly signs with a free development certificate, so the installed bundle id
 4. Bottom tabs: Exploit / Tweaks / **Files**. Files is the file manager.
 5. Tap folders to enter; go back with the `<` button at top-left (swipe-back is unreliable and can open the wrong screen).
 6. SBX mode supports rename / delete / new file; VFS mode is read-only (Delete is only available in SBX mode).
+### iPhone 12 mini UI reference (normalized)
+
+| Control | Tap position |
+|---|---|
+| AirPods popup close | 0.898, 0.542 |
+| Run Exploit | 0.19, 0.25 |
+| Initialize System | 0.19, 0.305 |
+| Exploit tab | 0.16, 0.94 |
+| Tweaks tab | 0.50, 0.94 |
+| Files tab | 0.82, 0.94 |
+| Back `<` | 0.04, 0.089 |
+
+Long-press menu rows move with the list; locate the label with [../tools/ocr_locate.py](../tools/ocr_locate.py) instead of hard-coding a y coordinate.
 
 ### Rename a file (including long names)
 

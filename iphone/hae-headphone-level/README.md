@@ -36,6 +36,7 @@ Supporting observations:
 - `PRAGMA integrity_check` returned `ok` — the file is not physically corrupt; it is a logical/schema incompatibility.
 - `Z_PRIMARYKEY` contains duplicate entity names for `NSCKRecordZoneMetadata`, `NSCKRecordZoneMoveReceipt` and `NSCKRecordZoneQuery` — a leftover from a model migration. This is not conclusive on its own (other 18.7 stores show the same pattern), but this is the store `heard` opens at launch.
 - A stackshot captured `heard` with a thread on `SQLQueue ... for com.apple.personalaudio.sqlite`.
+- Static analysis of the dyld shared cache (`PADatabaseManager`, `HCDatabaseManager`) shows the store is opened with model `PersonalAudioSettings` and CloudKit container `com.apple.personalaudio`, and the path is built as `/var/mobile/Library/Accessibility/<container>.sqlite` — exactly the file in the crash stack. Notes: `files/dyld-notes.txt`.
 - The backup metadata for that file changed on almost every boot — consistent with `heard` opening it, aborting, and being relaunched.
 
 ## Fix
@@ -47,7 +48,7 @@ Using lara's File Manager in SBX mode (full-disk read/write) on the device:
    - `com.apple.personalaudio.sqlite` → `com.apple.personalaudio.sqlite.bak`
    - `com.apple.personalaudio.sqlite-shm` → `com.apple.personalaudio.sqlite-shm.bak`
    - `com.apple.personalaudio.sqlite-wal` → `com.apple.personalaudio.sqlite-wal.bak`
-3. Reboot the device (`pymobiledevice3 diagnostics restart`, or reboot from the device).
+3. Reboot the device (`pymobiledevice3 diagnostics restart`, or reboot from the device). After it boots, re-mount the DDI ([DDI mount](../../shared/ddi-mount/README.md)) before any `dvt` command.
 4. `heard` starts and creates a fresh store. Confirm with `dvt proclist` if needed.
 
 No SQL repair or data surgery was involved; the rebuilt store uses the current model and repopulates through CloudKit.
@@ -78,7 +79,7 @@ Live log channels were not usable on this host: `syslog live`, `os_trace_relay`,
 
 ## What did not work (do not adopt)
 
-- Tuning the coreaudio HAE accumulation keys (`fast5`–`fast9` variants): the card either stayed at 0 dB or froze. These files are not included here.
+- Tuning the coreaudio HAE accumulation keys (`fast2`–`fast10` variants): the card either stayed at 0 dB or froze. These files are not included here.
 - Flipping `LiveHeadphoneLevelEnabled` in `com.apple.accessibility.heard.plist`: the key can be `true`, but the card cannot appear while `heard` crashes at launch. This was a wrong lead for this case.
 - Restoring the old `.bak` store: it will re-introduce the crash.
 
@@ -102,6 +103,7 @@ Prerequisites: a full-disk read/write file browser ([lara via Sideloadly](../../
 - `files/heard-crash-stack.txt` — sanitized excerpt of a `heard` crash report (key fields and frames; identifiers removed).
 - `files/personaudio-sqlite-notes.txt` — sanitized observations from the pre-fix store.
 - `files/other-diagnostics-notes.txt` — sanitized notes on the Preferences watchdog report, the stackshot and the backup scan.
+- `files/dyld-notes.txt` — sanitized findings from the dyld shared cache (store model, CloudKit container, path construction).
 - `files/measure_headphone_level.py` — automation used to play audio, open the Hearing panel and sample screenshots while changing volume (sanitized; set `DEVICE_UDID`).
 - [`shared/tools/device_ui.py`](../../shared/tools/device_ui.py) — small `pymobiledevice3` HID/screenshot helper used for taps, long-press, drags and screenshots (sanitized; set `DEVICE_UDID`).
 - `files/hae-level-49db.jpg` — cropped Hearing panel showing the card at 49 dB.

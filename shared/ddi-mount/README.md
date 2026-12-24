@@ -49,12 +49,12 @@ The mount is not persistent. After every reboot run `mounter auto-mount` again b
 
 - **Multiple devices:** `mounter auto-mount` without a UDID may pick the wrong device when an iPhone and an iPad are both connected. Always pin `PYMOBILEDEVICE3_UDID` / `--udid`.
 - **What stays local:** the DDI cache (`Image.dmg` ~19.5 MB, `BuildManifest.plist`, `Image.trustcache`) is Apple binary and personalized per device, so it is not committed to this repo; `auto-mount` re-downloads it as needed.
-- **USB / usbmux drop (Windows):** if `python -m pymobiledevice3 usbmux list` returns `[]` or services fail with `usbmuxd rejected the Connect request`, the Windows device node is usually stuck. In order of what worked:
+- **USB / usbmux drop (Windows):** if `python -m pymobiledevice3 usbmux list` returns `[]` or services fail with `usbmuxd rejected the Connect request`, the Windows device node is usually stuck. Use the PID and serial of the device that dropped (`12A8` iPhone, `12AB` iPad). In order of what worked:
   1. `Get-Process iPhoneMirror,iUsbBridge,WUDFHost | Stop-Process -Force` (iPhoneMirror can hold the USB device).
-  2. `pnputil /restart-device 'USB\VID_05AC&PID_12AB\<DEVICE_SERIAL>'` — sometimes helps, but can fail with "pending system reboot".
+  2. `pnputil /restart-device 'USB\VID_05AC&PID_<PID>\<DEVICE_SERIAL>'` — sometimes helps, but can fail with "pending system reboot".
   3. Remove and rescan the device node:
      ```powershell
-     pnputil /remove-device 'USB\VID_05AC&PID_12A8\<DEVICE_SERIAL>'
+     pnputil /remove-device 'USB\VID_05AC&PID_<PID>\<DEVICE_SERIAL>'
      pnputil /scan-devices
      ```
      This brought both devices back.

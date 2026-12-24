@@ -37,7 +37,7 @@ Nothing personal or device-identifying goes in. Scrub at least:
 
 - Device identifiers: UDID, ECID, serial number, backup folder names. (Model name and iOS version are fine.)
 - Accounts: Apple Account email / phone number, real phone numbers, contact names.
-- Secrets: passwords, cookies, tokens, pairing files, signing keys, Wi-Fi credentials.
+- Secrets: passwords, cookies, tokens, pairing files, signing keys, provisioning profiles, signing team ids, Wi-Fi credentials.
 - Network: public IPs, SSIDs, hostnames.
 - Local paths that contain a username or a backup path.
 - Screenshots: crop or blur status bars, account prompts, notification banners, and anything showing a name or ID.

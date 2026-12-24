@@ -1,0 +1,21 @@
+Static analysis notes (sanitized)
+=================================
+
+Target: the Accessibility / HearingCore code in the iOS 18.7 dyld shared cache
+(the extracted cache and binaries stay local; no firmware image is included).
+
+Findings:
+- PADatabaseManager opens the personal-audio store with the CoreData model
+  PersonalAudioSettings and the CloudKit container com.apple.personalaudio.
+- HCDatabaseManager builds the store path as
+  /var/mobile/Library/Accessibility/<container>.sqlite, which resolves to
+  com.apple.personalaudio.sqlite - exactly the file in every crash report.
+- The same manager enables CloudKit mirroring, so launch goes through
+  PFCloudKitSetupAssistant before the store becomes usable; a metadata
+  migration failure therefore aborts heard at startup.
+
+This explains why the crash stack is entirely inside CoreData/CloudKit metadata
+migration and why removing the store lets heard rebuild a compatible one.
+How to reproduce: extract the dyld shared cache from the matching IPSW (or pull
+it from the device) and disassemble the Accessibility / HearingCore images; the
+class and method names above come from Objective-C metadata in that cache.

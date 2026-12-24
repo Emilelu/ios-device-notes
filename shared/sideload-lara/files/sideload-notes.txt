@@ -8,6 +8,7 @@ Account:       free Apple ID (email, session and token omitted)
 Device:        iPhone 12 mini, iOS 18.7 (UDID omitted)
 Installed as:  com.roooot.lara.<TEAM_ID> (developer app; team suffix appended by Sideloadly)
 Signing TTL:   7 days (Sideloadly refresh interval 96 h)
+Installed:     2026-12-23 19:36; signature expires 2026-12-30 19:36
 On device:     /private/var/containers/Bundle/Application/<UUID>/lara.app, isDeveloperApp=true
 
 Local-only state (never commit):
