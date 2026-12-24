@@ -68,7 +68,7 @@ No SQL repair or data surgery was involved; the rebuilt store uses the current m
 
 ## Reproduction
 
-Prerequisites: a full-disk read/write file browser (lara via Sideloadly, SBX mode), `pymobiledevice3` with a mounted DDI for `dvt` / `proclist`, and headphones (AirPods Pro 2 here).
+Prerequisites: a full-disk read/write file browser ([lara via Sideloadly](../../shared/sideload-lara/README.md), SBX mode), `pymobiledevice3` with a mounted DDI for `dvt` / `proclist` ([DDI mount](../../shared/ddi-mount/README.md)), and headphones (AirPods Pro 2 here).
 
 1. Play audio and route the output to the headphones: Control Center → media widget → output button → AirPods.
 2. Open Control Center → Hearing (ear icon).
@@ -86,6 +86,6 @@ Prerequisites: a full-disk read/write file browser (lara via Sideloadly, SBX mod
 - `files/heard-crash-stack.txt` — sanitized excerpt of a `heard` crash report (key fields and frames; identifiers removed).
 - `files/personaudio-sqlite-notes.txt` — sanitized observations from the pre-fix store.
 - `files/measure_headphone_level.py` — automation used to play audio, open the Hearing panel and sample screenshots while changing volume (sanitized; set `DEVICE_UDID`).
-- `files/device_ui.py` — small `pymobiledevice3` HID/screenshot helper used for taps, long-press, drags and screenshots (sanitized; set `DEVICE_UDID`).
+- [`shared/tools/device_ui.py`](../../shared/tools/device_ui.py) — small `pymobiledevice3` HID/screenshot helper used for taps, long-press, drags and screenshots (sanitized; set `DEVICE_UDID`).
 - `files/hae-level-49db.jpg` — cropped Hearing panel showing the card at 49 dB.
 - `files/hae-level-44db.jpg` — same card at 44 dB after one volume-down step.

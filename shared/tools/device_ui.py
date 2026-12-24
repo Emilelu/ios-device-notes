@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Minimal HID + screenshot helper for an iPhone over pymobiledevice3.
 
-Built for the HAE headphone-level task: taps, long presses, drags, hardware
-buttons and screenshots while the device is connected over USB.
+Shared helper for device tasks: taps, long presses, drags, hardware buttons
+and screenshots while the device is connected over USB.
 
 Usage:
     pip install pymobiledevice3 opencv-python

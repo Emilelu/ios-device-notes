@@ -1,0 +1,21 @@
+DDI mount example (sanitized)
+=============================
+
+Command:
+  python -m pymobiledevice3 mounter auto-mount --udid <UDID>
+
+Output (abridged; TSS request/response digests and nonces omitted):
+  INFO Sending TSS request...
+  INFO response successfully received
+  INFO DeveloperDiskImage mounted successfully
+
+Cache created at ~/.pymobiledevice3/Xcode_iOS_DDI_Personalized/:
+  BuildManifest.plist   800,656 bytes
+  Image.dmg             19,532,800 bytes
+  Image.trustcache      1,983 bytes
+
+mounter list (mounted entry, abridged):
+  DiskImageType : Personalized
+  IsMounted     : true
+  IsReadOnly    : true
+  Variant       : Public

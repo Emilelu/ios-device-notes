@@ -8,6 +8,7 @@ Per-task notes from tinkering with an iPhone and an iPad. Each device is driven 
 
 - **[iPhone tasks](iphone/README.md)**
 - **[iPad tasks](ipad/README.md)**
+- **[Shared setup and tools](shared/README.md)** — DDI mount, sideloading lara, helper scripts
 
 ## Layout
 
@@ -18,11 +19,16 @@ iphone/<task-slug>/
 ipad/<task-slug>/
   README.md
   files/
+shared/<topic-slug>/
+  README.md    cross-device setup any task may need (DDI mount, sideloading lara)
+  files/       sanitized artifacts for that setup
+shared/tools/  reusable helper scripts
 ```
 
 - One task = one folder under `iphone/` or `ipad/`, slug in kebab-case (e.g. `hae-headphone-level`).
 - Add only what is needed to understand or reproduce the task; large logs, backups and pairing data stay local.
 - Update the device index ([iphone/README.md](iphone/README.md), [ipad/README.md](ipad/README.md)) when adding a task.
+- Cross-device setup and shared scripts live under [`shared/`](shared/README.md); link to them from task READMEs instead of duplicating.
 - Commit messages in English. Pull with `--rebase` before pushing — two agents write to this repository.
 
 ## Sanitize before pushing

@@ -1,0 +1,15 @@
+Sideload record (sanitized)
+===========================
+
+App:           lara (rooootdev/lara), nightly build
+IPA:           lara_nightly.ipa, 6,928,809 bytes (app version 0.2)
+Tool:          Sideloadly (SideloadlySetup64.exe), local install
+Account:       free Apple ID (email, session and token omitted)
+Device:        iPhone 12 mini, iOS 18.7 (UDID omitted)
+Installed as:  com.roooot.lara.<TEAM_ID> (developer app; team suffix appended by Sideloadly)
+Signing TTL:   7 days (Sideloadly refresh interval 96 h)
+On device:     /private/var/containers/Bundle/Application/<UUID>/lara.app, isDeveloperApp=true
+
+Local-only state (never commit):
+  %APPDATA%\Sideloadly\sessions.json        Apple ID session / tokens
+  %LOCALAPPDATA%\Sideloadly\installations.db install records incl. account and device UDID

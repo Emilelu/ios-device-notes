@@ -8,6 +8,7 @@
 
 - **[iPhone 任务](iphone/README.md)**
 - **[iPad 任务](ipad/README.md)**
+- **[共享配置与工具](shared/README.md)** — DDI 挂载、侧载 lara、通用脚本
 
 ## 目录结构
 
@@ -18,11 +19,16 @@ iphone/<task-slug>/
 ipad/<task-slug>/
   README.md
   files/
+shared/<topic-slug>/
+  README.md    跨设备通用配置（DDI 挂载、侧载 lara）
+  files/       该配置的脱敏文件
+shared/tools/  可复用的辅助脚本
 ```
 
 - 一个任务一个文件夹，放在 `iphone/` 或 `ipad/` 下，slug 用 kebab-case（如 `hae-headphone-level`）。
 - 只放理解或复现任务所需的文件；大日志、备份、配对数据留在本地。
 - 新增任务时更新对应设备的索引：[iphone/README.md](iphone/README.md)、[ipad/README.md](ipad/README.md)。
+- 跨设备通用配置和共享脚本放在 [`shared/`](shared/README.md)，任务文档里直接链接，不要重复复制。
 - commit message 用英文；push 前先 `git pull --rebase`——两个 agent 共用这个仓库。
 
 ## 推送前脱敏
