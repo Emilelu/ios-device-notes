@@ -58,9 +58,9 @@ SideStore prefs (`Documents/SideStore/Library/Preferences/com.SideStore.SideStor
 
 ## Troubleshooting
 
-### 1. iLoader: `socket (os(code54(connection reset by peer)))`
+### 1. SideStore: `socket (os(code54(connection reset by peer)))`
 
-The pairing file no longer matches. In the latest iLoader select the red **Delete Stored Pairing** button, then reselect the device and replace the pairing file.
+The error surfaces in SideStore — its pairing data has gone stale, so the connection to the device resets. Fix it in the latest iLoader: select the red **Delete Stored Pairing** button, then reselect the device and replace the pairing file.
 
 ### 2. Sign-in does not go through (503 / -22441 / -45063, spinner forever)
 
