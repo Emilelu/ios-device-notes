@@ -6,6 +6,8 @@ Cross-device setup and helper scripts used by any iPhone/iPad task. Layout and s
 |---|---|
 | [ddi-mount](ddi-mount/) | Mount the personalized Developer Disk Image with `pymobiledevice3`; required for `developer dvt` commands, lost on reboot |
 | [sideload-lara](sideload-lara/) | Sideload lara with Sideloadly (free Apple ID) and use its File Manager for full-disk read/write; 7-day signing TTL |
+| [sideload-lc-sidestore](sideload-lc-sidestore/) | iLoader + LiveContainer+SideStore nightly (free Apple Account): LocalDevVPN On Demand, trust the developer, pairing/login troubleshooting, daily Refresh All Apps shortcut, certificate renewal note |
+| [mirract](mirract/) | Mirract (iPhoneMirror) Windows mirroring + control: driver setup, device binding, USB/AirPlay settings in use, gotchas |
 | [tools](tools/) | Reusable `pymobiledevice3` helpers: `device_ui.py`, `pasteboard_set.py`, `ocr_locate.py` |
 
 ## Notes
