@@ -17,7 +17,7 @@ Tested 2026-12-24/25 on:
 - On the device: **LocalDevVPN** from the App Store (Coxson Engineering LLC, bundle `com.jkcoxson.LocalDevVPN`)
 - `LiveContainer+SideStore.ipa` nightly: <https://github.com/LiveContainer/LiveContainer/releases> (asset of the `nightly` tag)
 
-Free Apple Account limits: 7-day signing TTL, 10 App IDs per week, 3 active apps. The integrated build occupies one slot for LC + SideStore together.
+Free Apple Account limits: 7-day app expiry (provisioning profile — the signing certificate itself lasts about a year), 10 App IDs per week, 3 active apps. The integrated build occupies one slot for LC + SideStore together.
 
 ## 1. LocalDevVPN and On Demand
 
@@ -86,12 +86,18 @@ Two layers:
 
    The intent (`RefreshAllIntent`) belongs to LiveContainer; it starts the built-in SideStore through the LiveProcess extension. If it reports `Unable to locate LiveProcess bundle`, reinstall LiveContainer+SideStore keeping all extensions.
 
-## Certificate renewal note + yearly calendar reminder
+## Certificates and expiry
 
-A free certificate lasts 7 days, so on the device keep:
+Two different expiries are easy to confuse:
 
-- an iOS **Notes** entry with the renewal steps (open SideStore → My Apps → Refresh All with the VPN on; if expired, refresh and sign in again; login problems → the five steps above);
-- an iOS **Calendar** event repeating **yearly** a few days before the expiry, with an alert, to re-check the certificate state.
+- **App expiry (provisioning profile)** — 7 days on a free account. SideStore shows it as the "7 DAYS" counter on each app in My Apps; tap the counter (or Refresh All) to re-sign. Background Refresh and the daily shortcut do this automatically. The log lines `[FetchProvisioningProfiles] ... expiration: <date>` carry this date.
+- **Signing certificate (Apple Development / iPhone Developer)** — about a year. The active certificate is kept in SideStore's keychain and shown in Settings → Advanced Settings → **Certificate Management**.
+
+SideStore renews the signing certificate by itself. At sign-in / account verification `CertificateProvisioningFlow` fetches the portal certificates; when the active one is no longer on the portal (expired / revoked) it shows **Revoke Certificates** (free teams preselect all) → Revoke → creates a new certificate. `CodeSignValidationFlow` then shows the "Signing certificate mismatch detected" screen with **Resign Now / Revoke and Resign Now**. A refresh against an expired certificate reports `The signing certificate used to install "…" has expired. Please re-sign or reinstall the app.` So the install guide's "tap Yes or Refresh Now" is the whole procedure — no manual portal work.
+
+**Switching to another certificate** (e.g. one created by AltStore or Xcode): Certificate Management lists the portal certificates and the local ones, shows whether a private key is present, and can import a `.p12/.pfx/.der/.cer/.crt/.pem`, add a private key, create, revoke, and set the active certificate. A certificate can only be made active when its private key is available (`Cannot activate certificate: private key missing.`); a certificate that exists on the portal but whose key was created by another tool cannot be adopted. After switching, Refresh All re-signs the apps with the new certificate. Note the app's own warning: free developer accounts are limited to 1 active signing certificate — creating a new one revokes the previous one.
+
+A yearly calendar reminder is optional; certificate renewal is in-app. If kept, treat it as a "check state" reminder, not a manual renewal step.
 
 Ready-to-paste note: [`files/renewal-note-template.md`](files/renewal-note-template.md).
 
@@ -104,4 +110,4 @@ Ready-to-paste note: [`files/renewal-note-template.md`](files/renewal-note-templ
 
 ## Files
 
-- [`files/renewal-note-template.md`](files/renewal-note-template.md) — the Notes text for the 7-day certificate renewal reminder
+- [`files/renewal-note-template.md`](files/renewal-note-template.md) — the Notes text (7-day refresh routine + how the certificate renews itself)
