@@ -86,6 +86,30 @@ Two layers:
 
    The intent (`RefreshAllIntent`) belongs to LiveContainer; it starts the built-in SideStore through the LiveProcess extension. If it reports `Unable to locate LiveProcess bundle`, reinstall LiveContainer+SideStore keeping all extensions.
 
+### What Refresh All Apps actually refreshes
+
+- LiveContainer's `RefreshAllIntent` calls the built-in SideStore's `RefreshAllAppsIntent` (in `SideStoreSupport/SideStore.swift`, via `callRefreshIntent(mangledTypeName: "9SideStore20RefreshAllAppsIntentV")`); without a built-in SideStore it goes through `RefreshHandler` → LiveProcess → `refreshAllApps`.
+- SideStore's intent calls `InstalledApp.fetchAppsForRefreshingAll`, which returns every active app SideStore installed and then appends the host last (`// Refresh AltStore last since it causes app to quit`). In the integrated build the host is LiveContainer+SideStore itself, so **LC is refreshed last**, and every app installed directly through the built-in SideStore is refreshed in the same run.
+- Guest apps living inside LiveContainer are not SideStore InstalledApp entries and do not need renewal — they run under LiveContainer's signature and stay launchable as long as the host is refreshed.
+- Sources: `LiveContainer/SideStoreSupport/SideStore.swift`, `SideStore/AltStore/Intents/App Intents/RefreshAllAppsIntent.swift`, `SideStore/AltStore/Core/Model/InstalledApp.swift`.
+- The LiveProcess extension is mandatory for the shortcut (LiveContainer issue #1010: "Refresh all apps shortcut doesn't work until you open SideStore within LiveContainer" — the extension must be present).
+
+## Direct install vs LiveContainer guest
+
+The integrated build offers two ways to add an IPA, and they behave very differently:
+
+| | Direct (built-in SideStore → My Apps → **+**) | Guest (LiveContainer → **+**) |
+|---|---|---|
+| Install location | system app, own icon on the home screen | stored inside LiveContainer's container |
+| Free account slot | uses one of the 3 slots | no slot |
+| 7-day expiry | yes — refreshed by Refresh All Apps | no — runs under LC's signature |
+| Runtime | its own process and sandbox | LC's guest runtime (rehosted process) |
+
+- **Kernel-exploit / unsandboxed tools must be direct-installed.** FilzaJailedDS as an LC guest crashes — one report says it takes the phone down with it (FilzaJailedDS issue #14: "I just tried LC and it crashes my iphone instead"). LiveContainer's own FAQ ([app crashes](https://livecontainer.github.io/docs/faq/app-crashes)) says to sideload the app directly in SideStore/AltStore when a guest app crashes. lara as an LC guest: the main exploit may still work, but RemoteCall needs a PAC-enabled LC launch context, otherwise it is unavailable (lara source: `lara/views/app/ContentView.swift`, `lara/kexploit/TaskRop/RemoteCall.m`) — see [../sideload-lara/README.md](../sideload-lara/README.md).
+- **Direct-installed apps are covered by Refresh All Apps**, same flow as the LC host, because they are SideStore InstalledApp entries (`fetchAppsForRefreshingAll`).
+- **FilzaJailedDS caveats** (if used): the injected IPA embeds Filza 4.0.0 or lower (4.0.2 crashes); wait ~60 s after launch, then pull to refresh; on a free account the SideStore install may fail with 3014 (app group `.com` segment) — the maintainer's answer is a developer account or self-signed certificate (FilzaJailedDS issue #32); the kernel exploit can panic like lara's.
+- **Slot budget**: LC host + 2 direct apps fill the 3 free slots. A 4th needs lara's 3-App Bypass plus SideStore Settings → Refreshing Apps → Disable App Limit; a refresh reinstalls the app and the xattr comes back, so the bypass has to be re-run (details in the lara notes).
+
 ## Certificates and expiry
 
 Two different expiries are easy to confuse:

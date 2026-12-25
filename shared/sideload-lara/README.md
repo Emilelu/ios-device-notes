@@ -68,6 +68,17 @@ Long-press menu rows move with the list; locate the label with [../tools/ocr_loc
 
 Long-press the row -> **Delete** -> confirm **Delete** in the alert.
 
+## Install via SideStore / LiveContainer
+
+- lara is a normal IPA: sideload it **directly** through the built-in SideStore of the LiveContainer+SideStore build (SideStore button → My Apps → **+**). A direct app uses one free slot and is covered by Refresh All Apps — see [../sideload-lc-sidestore/README.md](../sideload-lc-sidestore/README.md).
+- Running lara as a **LiveContainer guest** is possible but not equivalent:
+  - the main DarkSword exploit may still work — lara detects the LC runtime and prints "The main exploit may still work when RemoteCall is unavailable." (`lara/views/app/ContentView.swift`);
+  - **RemoteCall** (used for SpringBoard-level tweaks) needs a PAC-enabled LC launch context (LiveProcess). Without it: "LiveContainer can run the exploit, but this launch context cannot generate arm64e PAC for RemoteCall." (`lara/kexploit/TaskRop/RemoteCall.m`); RemoteCall-dependent tweaks then do not work;
+  - lara detects LC via `LCAppInfo.plist` (`lara/funcs/islcinstalled.swift`);
+  - VFS inside LC had its own bug, fixed in April 2026 (lara issue #85);
+  - the only advantage of the guest route is that it needs no 7-day renewal (it runs under LC's signature).
+- **3-App Bypass is an xattr edit**: a refresh/reinstall restores the xattr, so after each renewal cycle the bypass must be re-run (refresh 3 → bypass → refresh the next batch). SideStore's "Disable App Limit" toggle only stops SideStore from blocking the install; it does not replace the lara bypass.
+
 ## Persistence
 
 - The exploit state is not persistent: after every reboot, re-launch lara and run **Run Exploit** -> **Initialize System** again.
