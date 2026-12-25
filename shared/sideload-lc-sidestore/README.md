@@ -39,8 +39,9 @@ Free Apple Account limits: 7-day app expiry (provisioning profile — the signin
 
 1. Open LiveContainer → the **SideStore** button (purple, top-left of the Apps page) switches to the built-in SideStore.
 2. Settings → sign in with the Apple Account.
-3. If sign-in hangs or fails, do the five steps under Troubleshooting 2 first.
+3. If sign-in hangs or fails, do the steps under Troubleshooting 2 first.
 4. After a successful sign-in: LiveContainer settings → **Import Certificate from SideStore** (so LC can sign its guests), then SideStore → My Apps → **Refresh All** with the VPN on.
+5. Turn on **Background App Refresh** for LiveContainer in iOS Settings: **Settings → General → Background App Refresh → LiveContainer → ON** (needs **WLAN**; keep the VPN connected).
 
 ## Verify
 
@@ -54,6 +55,7 @@ SideStore prefs (`Documents/SideStore/Library/Preferences/com.SideStore.SideStor
 
 - `useOnDeviceAnisette = False`
 - `menuAnisetteURL = https://new.ani.sidestore.io`
+- `customAnisetteClientInfo` is the fetched `<…> <Mac OS X;…> <…>` value — not the default `macOS;` one
 - `hasCompletedOnboarding = True`, `isDeviceRegistered = True`
 
 ## Troubleshooting
@@ -62,15 +64,21 @@ SideStore prefs (`Documents/SideStore/Library/Preferences/com.SideStore.SideStor
 
 The error surfaces in SideStore — its pairing data has gone stale, so the connection to the device resets. Fix it in the latest iLoader: select the red **Delete Stored Pairing** button, then reselect the device and replace the pairing file.
 
-### 2. Sign-in does not go through (503 / -22441 / -45063, spinner forever)
+### 2. Sign-in does not go through (503 / -29004 / -22410 / -22441 / -45061 / -45063, spinner forever)
 
-SideStore's login recipe — the order that worked here:
+SideStore's login recipe — the exact order that worked here:
 
-1. **Disable On-Device Anisette**: Settings → Advanced Settings → User Customizations → **On-Device Anisette** OFF; close SideStore and reopen it.
-2. **Reset adi.pb**: Settings → User Customizations → **Reset adi.pb** → uncheck **Keep header customizations** → **Reset & Sign Out**.
-3. **Switch to a remote Anisette server**: Settings → Anisette Servers → turn **Enable Auto Rotation** OFF → manually select **SideStore (New)** (`https://new.ani.sidestore.io`).
-4. **Sync client configuration**: Settings → User Customizations → **Anisette Client Configuration** → **Remote Server Sync** → **Fetch** → **Save as Overrides**.
-5. Close SideStore, make sure the **VPN is on**, reopen SideStore and try signing in again.
+1. **Disable On-Device Anisette**: Settings → Advanced Settings → User Customizations → **On-Device Anisette** OFF; restart SideStore.
+2. **Switch to a remote Anisette server**: Settings → Anisette Servers → select **SideStore (New)** (`https://new.ani.sidestore.io`) → turn **Enable Auto Rotation** OFF.
+3. **Sync client configuration — header first**: Settings → User Customizations → **Anisette Client Configuration** → **Remote Server Sync** → **Fetch** → **Save as Overrides** → then also tap the page-top **Save Overrides** button. (`Save as Overrides` only fills the fields with the fetched values; **Save Overrides** persists them.)
+4. **Reset adi.pb — machine identity last**: Settings → User Customizations → **Reset adi.pb** → keep **Keep header customizations** checked → **Reset & Sign Out**.
+5. Force-close SideStore, make sure the **VPN is on**, reopen SideStore and sign in.
+
+**Order matters: change the header first, then clear the machine identity.** Resetting adi.pb before the override just re-provisions a blob under the old identity and you loop straight back to -22410 / -45063.
+
+**Keep the `Keep header customizations` checkbox ON** when you hit **Reset adi.pb** — it clears adi.pb while preserving the client-info override; otherwise you land back on `<macOS;` and the 503 returns. (`keepAnisetteHeaders` → `AuthManager.shared.signOut(keepCertificate: true)`.)
+
+What the error codes mean: **503** — Apple's GSA edge rejects an `X-MMe-Client-Info` that says `macOS;` (Client Info has to be the `<…> <Mac OS X;…> <…>` value that Fetch installs). **-29004** — Apple refused the anisette identity (environment mismatch): Reset adi.pb for a fresh identity. **-22410 / -45063** — the blob was re-provisioned under the old identity: repeat from step 3 (header first). **-20970** — the credential check was reached and Apple rejected it: check the Apple Account password (use the keyboard's saved apple.com password autofill).
 
 If it still fails, repeat with another server from the list (`jkcoxson`, `Lill q`, and the Windows/ADI variants).
 
@@ -78,7 +86,7 @@ If it still fails, repeat with another server from the list (`jkcoxson`, `Lill q
 
 Two layers:
 
-1. **SideStore Background Refresh** — on by default (`isBackgroundRefreshEnabled` default `true`); the switch is Settings → Refreshing Apps → Background Refresh. iOS Settings → General → Background App Refresh must also be on for LiveContainer; refreshing wants Wi-Fi and the VPN.
+1. **SideStore Background Refresh** — on by default (`isBackgroundRefreshEnabled` default `true`); the switch is Settings → Refreshing Apps → Background Refresh. Also turn on the iOS switch **Settings → General → Background App Refresh → LiveContainer → ON** (needs **WLAN**); refreshing wants Wi-Fi and the VPN.
 2. **Daily Shortcuts automation** — the reliable path:
    1. Shortcuts app → **Automation** → **+** → Personal Automation → **Time of Day** (daily) → pick a time → **Run Immediately**.
    2. Add Action → search **Refresh All Apps** → choose the **LiveContainer** action.
