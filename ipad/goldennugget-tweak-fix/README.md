@@ -93,6 +93,7 @@ After applying the corrected preset and rebooting (DDI remounted afterwards):
 
 ## Notes
 
+- Upstream gap: GoldenNugget 10.1.1 does not document this side effect. Its UI calls `DuetExpert` "Disable Activity Prediction Helper"; the description only says "Interrupts activity-based suggestions and background task scheduling." The in-repo daemon audit only checks boot stability. No existing issue found in GoldensHQ/GoldenNugget for duetexpertd / hidden apps — worth reporting upstream.
 - `WatchOSCompatibility` in the preset carries GoldenNugget's fixed placeholder UUIDs (the tweak factory's own values), not device identifiers.
 - The preset header keeps only the model (`iPad8,3`) and OS version (`iPadOS 26.7.5`); no UDID, Apple Account or backup path is included.
 
