@@ -8,7 +8,7 @@
 
 - **[iPhone 任务](iphone/README.md)**
 - **[iPad 任务](ipad/README.md)**
-- **[共享配置与工具](shared/README.md)** — DDI 挂载、侧载 lara、iLoader 装 LiveContainer+SideStore、Mirract 投屏、通用脚本
+- **[共享配置与工具](shared/README.md)** — DDI 挂载、侧载 lara、iLoader 装 LiveContainer+SideStore、SideStore 装 Filza（zsign 重签）、Mirract 投屏、通用脚本
 
 ## 目录结构
 

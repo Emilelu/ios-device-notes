@@ -8,7 +8,7 @@ Per-task notes from tinkering with an iPhone and an iPad. Each device is driven 
 
 - **[iPhone tasks](iphone/README.md)**
 - **[iPad tasks](ipad/README.md)**
-- **[Shared setup and tools](shared/README.md)** — DDI mount, sideloading lara, LiveContainer+SideStore via iLoader, Mirract mirroring, helper scripts
+- **[Shared setup and tools](shared/README.md)** — DDI mount, sideloading lara, LiveContainer+SideStore via iLoader, Filza via SideStore (zsign re-sign), Mirract mirroring, helper scripts
 
 ## Layout
 
