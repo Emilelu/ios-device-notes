@@ -6,12 +6,12 @@ HEADER:
   Includes: 3
 metadata:
   version: 3
-  description: 'Original user config with fixes: SBChamoisWindowingEnabled off; chronod widget flags forced false; com.apple.duetexpertd
-    re-enabled (the one daemon that breaks hidden apps); other 172 daemon disables kept'
+  description: 'Original user config with corrections: SBChamoisWindowingEnabled off; chronod widget flags forced false; com.apple.duetexpertd
+    re-enabled; IgnoreSolariumLinkedOnCheck false (TIM black screen); other 172 daemon disables kept'
   device_model: iPad8,3
   ios_version: 26.7.5
   created_at: 1798267719
-  updated_at: 1798279718
+  updated_at: 1798306612
   tags:
   - ipad
   - corrected
@@ -553,7 +553,7 @@ tweaks:
   IgnoreSolariumLinkedOnCheck:
     type: BasicPlistTweak
     enabled: true
-    value: true
+    value: false
   ForceSolariumIntelligence:
     type: BasicPlistTweak
     enabled: false
@@ -1655,4 +1655,4 @@ tweaks:
     enabled: false
 GNUGGET_VERSION: 10.1.1
 exported: true
-exported_at: 1798279718
+exported_at: 1798306613
