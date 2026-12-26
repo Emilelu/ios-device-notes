@@ -6,12 +6,12 @@ HEADER:
   Includes: 3
 metadata:
   version: 3
-  description: Original user config with the two proven fixes only (SBChamoisWindowingEnabled off; chronod widget flags forced
-    false); all 173 original daemon disables kept
+  description: 'Original user config with fixes: SBChamoisWindowingEnabled off; chronod widget flags forced false; com.apple.duetexpertd
+    re-enabled (the one daemon that breaks hidden apps); other 172 daemon disables kept'
   device_model: iPad8,3
   ios_version: 26.7.5
   created_at: 1798267719
-  updated_at: 1798275410
+  updated_at: 1798279718
   tags:
   - ipad
   - corrected
@@ -1567,7 +1567,7 @@ tweaks:
       com.apple.wapic: true
       com.apple.wifi.wapic: true
       com.apple.printd: true
-      com.apple.duetexpertd: true
+      com.apple.duetexpertd: false
       com.apple.coreduetd: true
       com.apple.DuetHeuristic-BM: true
       com.apple.DuetHeuristic-BM.Baseband: true
@@ -1655,4 +1655,4 @@ tweaks:
     enabled: false
 GNUGGET_VERSION: 10.1.1
 exported: true
-exported_at: 1798275411
+exported_at: 1798279718

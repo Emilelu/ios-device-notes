@@ -26,4 +26,6 @@ All other 29 enabled tweaks: `SBForceAllPhoneAppsToBeResizableOnPad`, `SBForceAl
 
 ## Daemons
 
-Unchanged from the original selection: 173 of 181 values remain `true` (disabled), the same 8 remain enabled. Re-tested with the chronod fix in place: widgets stayed normal, so the daemon block is not the cause and none of it was changed.
+Original: 173 of 181 values `true` (disabled). Corrected: **172 of 181** — only `com.apple.duetexpertd` (DuetExpert group) is re-enabled; the other 172 original disables are kept. With `com.apple.duetexpertd` disabled, a hidden app (bilibili) stays listed in App Library → その他 and 取消隐藏 stays stuck in 非表示; with only that one enabled the hide/unhide flow works. Bisected from the 173 list (all enabled → a 6-group subset → DuetExpert group → one key; DuetHeuristic/CoreDuet counter-tests negative).
+
+The `Daemons` block is not the cause of the widget issue (widgets stayed normal with the block restored once the chronod flags were cleared); this one daemon only affects the hidden-app path.

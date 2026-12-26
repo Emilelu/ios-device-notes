@@ -1,4 +1,4 @@
-# GoldenNugget: blank widgets and a locked Stage Manager
+# GoldenNugget: blank widgets, a locked Stage Manager, and hidden apps that stay visible
 
 **Device / OS:** iPad Pro 11-inch (`iPad8,3`), iPadOS 26.7.5 (23H250). Model and OS only; identifiers omitted.
 **GoldenNugget:** 10.1.1
@@ -9,6 +9,7 @@ After applying a large GoldenNugget selection (30 registry tweaks plus the `Daem
 
 - Every home-screen widget rendered as an empty frame. Weather, Calendar, Batteries and Screen Time had no values.
 - Settings → マルチタスクとジェスチャ (Multitasking & Gestures) no longer offered a usable Full Screen mode, and Stage Manager could not be turned off. The window-mode picker did not behave.
+- After the original daemon selection was restored, hiding an app (bilibili) still left its icon in App Library → その他, and 取消隐藏 stayed stuck in the 非表示 folder.
 
 ## Root cause
 
@@ -30,7 +31,11 @@ DisableLiveActivities = true
 
 These are the tri-state "Stop Widget Placeholders / Snapshots / Timelines / Animations / Live Activities" switches. They had been written by an earlier apply and were not part of the current `AutoSave` selection (there they were `enabled = false`, `value = null`). GoldenNugget leaves existing plist keys untouched when a tri-state tweak is not active, so re-applying the visible selection never rewrote them. GoldenNugget's own warning for the related "Stop Saving Widget Images" switch says widgets may appear blank, outdated or drawn incorrectly; with all five flags set, every widget becomes a shell.
 
-The `Daemons` block was checked and ruled out: after clearing the five chronod flags, the original 173-of-181 daemon-disabled selection (and all 30 original tweaks) was re-applied and the widgets stayed normal (re-verified 16:54 and 16:56 on 2026-12-26). The daemon selection is kept exactly as the original config.
+The `Daemons` block was not the cause of the widget issue: after clearing the five chronod flags, the original 173-of-181 daemon-disabled selection was re-applied and the widgets stayed normal (re-verified 16:54 and 16:56 on 2026-12-26). One daemon, however, does break hidden apps:
+
+### Hidden apps still visible in App Library
+
+With the original 173-daemon list restored, hiding bilibili (Hide and Require Face ID) left it listed in App Library → その他, and 取消隐藏 stayed stuck in the 非表示 folder. Bisection on the `Daemons` block isolated one culprit: **`com.apple.duetexpertd`** (GoldenNugget's "DuetExpert" group). With only `com.apple.duetexpertd` left enabled and the other 172 original disables kept, hiding and unhiding behave normally; disabling it again reproduces the leak. No other daemon in the list is involved.
 
 ## Fix
 
@@ -39,9 +44,10 @@ Corrections on top of the original selection:
 | Change | Tweak(s) | Why |
 |---|---|---|
 | Turned off | `SBChamoisWindowingEnabled` | Restores the Full Screen / Windowed / Stage Manager picker. |
+| Re-enabled | `com.apple.duetexpertd` (DuetExpert group) | The only daemon that breaks app hiding: with it disabled, hidden apps stay in App Library → その他 and 取消隐藏 stays stuck. Keep the other 172 original daemon disables. |
 | Forced to `false` | `DisablePlaceholders`, `DisableSnapshots`, `DisableTimelines`, `disableAnimations`, `DisableLiveActivities` | A tri-state tweak must be active with value `false` for GoldenNugget to write `false` over the stale `true` keys. |
 
-Everything else is unchanged from the original selection: the other 29 enabled tweaks (including `SBIgnoreMinimumRequiredSDKVersionForWidgets`), and the `Daemons` block with its original 173 of 181 entries disabled. The corrected export is [`files/goldennugget-corrected-preset.yaml`](files/goldennugget-corrected-preset.yaml).
+Everything else is unchanged from the original selection: the other 29 enabled tweaks (including `SBIgnoreMinimumRequiredSDKVersionForWidgets`), and 172 of the original 173 daemon disables (all except `com.apple.duetexpertd`). The corrected export is [`files/goldennugget-corrected-preset.yaml`](files/goldennugget-corrected-preset.yaml).
 
 ## Verification
 
@@ -49,7 +55,8 @@ After applying the corrected preset and rebooting (DDI remounted afterwards):
 
 - Widgets render with live data: Weather 11 °C, Calendar December, Batteries 100 % / 45 % / 81 %, Screen Time 6 h 46 min. The value updates after unlocking again.
 - Settings → マルチタスクとジェスチャ (Multitasking & Gestures): フルスクリーンアプリ (Full Screen Apps) is checked; ウィンドウ表示アプリ (Windowed Apps) and ステージマネージャ (Stage Manager) are selectable.
-- `SBChamoisWindowingEnabled = false` in Managed Preferences; all five chronod keys are `false`; `Daemons` still has 173 of 181 entries disabled, as in the original selection.
+- Hidden app: with `com.apple.duetexpertd` enabled, bilibili → 隐藏并需要面容 ID goes to 非表示 and no longer appears in App Library → その他; 取消隐藏 returns it normally. With it disabled again the app reappears in その他.
+- `SBChamoisWindowingEnabled = false` in Managed Preferences; all five chronod keys are `false`; `Daemons` has 172 of 181 entries disabled (com.apple.duetexpertd is enabled).
 - The device offers the three display modes again after a reboot, not just in the current session.
 
 ## Reproduction
@@ -76,11 +83,11 @@ After applying the corrected preset and rebooting (DDI remounted afterwards):
 
 - Re-enable `SBChamoisWindowingEnabled` to return to the window-mode behaviour. This re-breaks the Full Screen / Stage Manager picker, so it is not recommended on this iPad.
 - If the five chronod flags are set back to `true`, widgets return to empty shells. To clear them again, set each tri-state tweak to an explicit `false` and apply; merely turning the switches off is not enough because disabled tri-state tweaks do not write to the device.
-- The daemon selection is unchanged, so there is nothing to roll back there.
+- Re-disabling `com.apple.duetexpertd` re-breaks hiding (hidden apps stay in その他; 取消隐藏 stays in 非表示) — do not. The other 172 original daemon disables are unchanged.
 
 ## What did not work
 
-- Re-enabling every daemon (an early, over-broad attempt) did not restore widgets — the stale chronod flags still suppressed every timeline. That attempt was reverted; the original 173-daemon selection is intact and works.
+- Re-enabling every daemon (an early, over-broad attempt) did not restore widgets — the stale chronod flags still suppressed every timeline. That attempt was reverted; the original 173-daemon selection was restored except for the one hidden-app culprit.
 - Re-applying the current `AutoSave` selection did not clear the chronod flags, because the five tri-state entries were inactive and therefore not written.
 - `GoldenNugget.exe reset --springboard` failed with `BackupError: restore failed, device error code 1`; it is not a usable shortcut for this state.
 
@@ -91,5 +98,5 @@ After applying the corrected preset and rebooting (DDI remounted afterwards):
 
 ## Files
 
-- [`files/goldennugget-corrected-preset.yaml`](files/goldennugget-corrected-preset.yaml) — GoldenNugget v3 preset export of the corrected selection (35 enabled entries: 34 tweaks + `Daemons`; 173 of 181 daemons disabled).
+- [`files/goldennugget-corrected-preset.yaml`](files/goldennugget-corrected-preset.yaml) — GoldenNugget v3 preset export of the corrected selection (35 enabled entries: 34 tweaks + `Daemons`; 172 of 181 daemons disabled).
 - [`files/changes.md`](files/changes.md) — human-readable diff against the original selection.
