@@ -7,7 +7,6 @@ Original selection (2026-12-26): 30 registry tweaks + `Daemons` with 173 of 181 
 | Tweak | Original | Why |
 |---|---|---|
 | `SBChamoisWindowingEnabled` | on | Turns on the hidden iPad window-manager mode; removes the normal Full Screen / Windowed / Stage Manager picker. |
-| `SBIgnoreMinimumRequiredSDKVersionForWidgets` | on | Skips the widget compatibility check. Kept off while restoring the widget stack. |
 
 ## Added as forced-off overrides
 
@@ -23,10 +22,8 @@ These five tri-state switches are active with value **false**, so GoldenNugget w
 
 ## Kept from the original selection
 
-`SBForceAllPhoneAppsToBeResizableOnPad`, `SBForceAllPhoneAppsToBeResizableOnResizableDisplays`, `SBDisableAutomaticMallocStackLogging`, `SBHomeSidebarIsPinned`, `SBHomeShouldShowLibraryEducationView`, `SBShouldShowWidgetIntroductionPage`, `SBCoverSheetPrewarmCameraOnSwipe`, `SBCoverSheetPrelaunchCameraOnSwipe`, `SBCoverSheetPrewarmCameraOnButtonTouch`, `SBCoverSheetPrelaunchCameraOnButtonTouch`, `SBPIPInitiallyUsesMinimumPreferredContentSize`, `SBCoverSheetUseDefaultsValuesForCameraPrewarm`, `SBIgnoreSBUsesNetwork`, `IgnoreSolariumLinkedOnCheck`, `WatchOSCompatibility`, `AirDropDisableTimeLimit`, `AirplaySupport`, `UseFloatingTabBar`, `DisableSearchingWebsites`, `SpotlightMetricsWriting`, `DisableMailSearchReceiver`, `AllowScreenShot`, `BlockAllAppSiriSuggestions`, `AppAndAccessoryAnalyticsAllowedRemoval`, `PersonalizedAdsDefaulted`, `SwiftUIGlassAppearanceAdjustments`, `SwiftUIGlassTransitionAdjustments`, `KeyboardContinuousPathEnabled`.
+All other 29 enabled tweaks: `SBForceAllPhoneAppsToBeResizableOnPad`, `SBForceAllPhoneAppsToBeResizableOnResizableDisplays`, `SBDisableAutomaticMallocStackLogging`, `SBHomeSidebarIsPinned`, `SBHomeShouldShowLibraryEducationView`, `SBShouldShowWidgetIntroductionPage`, `SBCoverSheetPrewarmCameraOnSwipe`, `SBCoverSheetPrelaunchCameraOnSwipe`, `SBCoverSheetPrewarmCameraOnButtonTouch`, `SBCoverSheetPrelaunchCameraOnButtonTouch`, `SBIgnoreMinimumRequiredSDKVersionForWidgets`, `SBPIPInitiallyUsesMinimumPreferredContentSize`, `SBCoverSheetUseDefaultsValuesForCameraPrewarm`, `SBIgnoreSBUsesNetwork`, `IgnoreSolariumLinkedOnCheck`, `WatchOSCompatibility`, `AirDropDisableTimeLimit`, `AirplaySupport`, `UseFloatingTabBar`, `DisableSearchingWebsites`, `SpotlightMetricsWriting`, `DisableMailSearchReceiver`, `AllowScreenShot`, `BlockAllAppSiriSuggestions`, `AppAndAccessoryAnalyticsAllowedRemoval`, `PersonalizedAdsDefaulted`, `SwiftUIGlassAppearanceAdjustments`, `SwiftUIGlassTransitionAdjustments`, `KeyboardContinuousPathEnabled`.
 
 ## Daemons
 
-All 181 values are `false` (enabled). The previous selection disabled 173, including `com.apple.UsageTrackingAgent`, `coreduetd`, `duetexpertd`, `proactiveeventtrackerd`, `geod` and `batteryintelligenced`.
-
-If you want some telemetry reduction later, disable only the harmless analytics daemons and keep those six widget-related entries enabled. Do not restore the 173-daemon profile.
+Unchanged from the original selection: 173 of 181 values remain `true` (disabled), the same 8 remain enabled. Re-tested with the chronod fix in place: widgets stayed normal, so the daemon block is not the cause and none of it was changed.

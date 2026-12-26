@@ -6,12 +6,12 @@ HEADER:
   Includes: 3
 metadata:
   version: 3
-  description: User config minus SBChamoisWindowingEnabled/SBIgnoreMinimumRequiredSDKVersionForWidgets; widget-stop flags
-    forced off; all daemons enabled
+  description: Original user config with the two proven fixes only (SBChamoisWindowingEnabled off; chronod widget flags forced
+    false); all 173 original daemon disables kept
   device_model: iPad8,3
   ios_version: 26.7.5
   created_at: 1798267719
-  updated_at: 1798267719
+  updated_at: 1798275410
   tags:
   - ipad
   - corrected
@@ -340,8 +340,8 @@ tweaks:
     value: null
   SBIgnoreMinimumRequiredSDKVersionForWidgets:
     type: ExperimentalBooleanPlistTweak
-    enabled: false
-    value: false
+    enabled: true
+    value: true
   SBPIPInitiallyUsesMinimumPreferredContentSize:
     type: ExperimentalBooleanPlistTweak
     enabled: true
@@ -1469,190 +1469,190 @@ tweaks:
     type: DaemonPlistTweak
     enabled: true
     value:
-      com.apple.diagnosticd: false
-      com.apple.diagnosticextensionsd: false
-      com.apple.diagnosticservicesd: false
-      com.apple.diagnosticspushd: false
-      com.apple.symptomsd-diag: false
-      com.apple.sysdiagnose: false
-      com.apple.sysdiagnose.darwinos: false
-      com.apple.sysdiagnose_helper: false
-      com.apple.UsageTrackingAgent: false
-      com.apple.promotedcontentd: false
-      com.apple.adprivacyd: false
-      com.apple.adservicesd: false
-      com.apple.feedbackd: false
-      com.apple.settings-statsd: false
-      com.apple.wifianalyticsd: false
-      com.apple.analyticsd: false
-      com.apple.analyticsd.admin: false
-      com.apple.analyticsd.events: false
-      com.apple.audioanalyticsd: false
-      com.apple.ecosystemanalyticsd: false
-      com.apple.insightd: false
-      com.apple.metricsd: false
-      com.apple.StatisticalDiagnosticService: false
-      com.apple.wirelessdiagnostics: false
-      com.apple.AppInstallationMetrics: false
-      com.apple.geoanalyticsd: false
-      com.apple.hangtelemetryd: false
-      com.apple.wirelessinsightsd: false
-      com.apple.cloudtelemetryd: false
-      com.apple.libsqlite3.dbtelemetryd: false
-      com.apple.diagnosticscheckupd: false
-      com.apple.sharereportingd: false
-      com.apple.symptomsd-darwin: false
-      com.apple.inputanalyticsd: false
-      com.apple.metrickitd: false
-      com.apple.securityuploadd: false
+      com.apple.diagnosticd: true
+      com.apple.diagnosticextensionsd: true
+      com.apple.diagnosticservicesd: true
+      com.apple.diagnosticspushd: true
+      com.apple.symptomsd-diag: true
+      com.apple.sysdiagnose: true
+      com.apple.sysdiagnose.darwinos: true
+      com.apple.sysdiagnose_helper: true
+      com.apple.UsageTrackingAgent: true
+      com.apple.promotedcontentd: true
+      com.apple.adprivacyd: true
+      com.apple.adservicesd: true
+      com.apple.feedbackd: true
+      com.apple.settings-statsd: true
+      com.apple.wifianalyticsd: true
+      com.apple.analyticsd: true
+      com.apple.analyticsd.admin: true
+      com.apple.analyticsd.events: true
+      com.apple.audioanalyticsd: true
+      com.apple.ecosystemanalyticsd: true
+      com.apple.insightd: true
+      com.apple.metricsd: true
+      com.apple.StatisticalDiagnosticService: true
+      com.apple.wirelessdiagnostics: true
+      com.apple.AppInstallationMetrics: true
+      com.apple.geoanalyticsd: true
+      com.apple.hangtelemetryd: true
+      com.apple.wirelessinsightsd: true
+      com.apple.cloudtelemetryd: true
+      com.apple.libsqlite3.dbtelemetryd: true
+      com.apple.diagnosticscheckupd: true
+      com.apple.sharereportingd: true
+      com.apple.symptomsd-darwin: true
+      com.apple.inputanalyticsd: true
+      com.apple.metrickitd: true
+      com.apple.securityuploadd: true
       com.apple.powerdatad: false
-      com.apple.enhancedloggingd: false
-      com.apple.locationaccessstored: false
-      com.apple.privacyaccountingd: false
-      com.apple.parsec-fbf: false
-      com.apple.Maps.geocorrectiond: false
-      com.apple.recentsd: false
-      com.apple.ReportCrash: false
-      com.apple.ReportCrash.Jetsam: false
-      com.apple.ReportMemoryException: false
-      com.apple.OTACrashCopier: false
-      com.apple.aslmanager: false
-      com.apple.coresymbolicationd: false
-      com.apple.crash_mover: false
-      com.apple.crashreportcopymobile: false
-      com.apple.DumpBasebandCrash: false
-      com.apple.DumpPanic: false
-      com.apple.logd: false
-      com.apple.logd.admin: false
-      com.apple.logd.events: false
-      com.apple.logd.watchdog: false
-      com.apple.logd_helper: false
-      com.apple.logd_reporter: false
-      com.apple.logd_reporter.report_statistics: false
-      com.apple.system.logger: false
-      com.apple.hangreporter: false
-      com.apple.hangtracerd: false
-      com.apple.spindump: false
-      com.apple.tailspind: false
-      com.apple.syslogd: false
-      com.apple.signpost.signpost_reporter: false
-      com.apple.pluginkit.pkreporter: false
-      com.apple.ProxiedCrashCopier: false
-      com.apple.ProxiedCrashCopier.ProxyingDevice: false
-      com.apple.ReportSystemMemory: false
-      com.apple.wifilogd: false
-      com.apple.tipsd: false
-      com.apple.mobile.softwareupdated: false
-      com.apple.OTATaskingAgent: false
-      com.apple.softwareupdateservicesd: false
-      com.apple.mobile.NRDUpdated: false
-      com.apple.rtcreportingd: false
-      com.apple.triald: false
-      com.apple.attributionkitd: false
+      com.apple.enhancedloggingd: true
+      com.apple.locationaccessstored: true
+      com.apple.privacyaccountingd: true
+      com.apple.parsec-fbf: true
+      com.apple.Maps.geocorrectiond: true
+      com.apple.recentsd: true
+      com.apple.ReportCrash: true
+      com.apple.ReportCrash.Jetsam: true
+      com.apple.ReportMemoryException: true
+      com.apple.OTACrashCopier: true
+      com.apple.aslmanager: true
+      com.apple.coresymbolicationd: true
+      com.apple.crash_mover: true
+      com.apple.crashreportcopymobile: true
+      com.apple.DumpBasebandCrash: true
+      com.apple.DumpPanic: true
+      com.apple.logd: true
+      com.apple.logd.admin: true
+      com.apple.logd.events: true
+      com.apple.logd.watchdog: true
+      com.apple.logd_helper: true
+      com.apple.logd_reporter: true
+      com.apple.logd_reporter.report_statistics: true
+      com.apple.system.logger: true
+      com.apple.hangreporter: true
+      com.apple.hangtracerd: true
+      com.apple.spindump: true
+      com.apple.tailspind: true
+      com.apple.syslogd: true
+      com.apple.signpost.signpost_reporter: true
+      com.apple.pluginkit.pkreporter: true
+      com.apple.ProxiedCrashCopier: true
+      com.apple.ProxiedCrashCopier.ProxyingDevice: true
+      com.apple.ReportSystemMemory: true
+      com.apple.wifilogd: true
+      com.apple.tipsd: true
+      com.apple.mobile.softwareupdated: true
+      com.apple.OTATaskingAgent: true
+      com.apple.softwareupdateservicesd: true
+      com.apple.mobile.NRDUpdated: true
+      com.apple.rtcreportingd: true
+      com.apple.triald: true
+      com.apple.attributionkitd: true
       com.apple.accessibility.axAuditDaemon.deviceservice: false
-      com.apple.batteryintelligenced: false
-      com.apple.anomalydetectiond: false
-      com.apple.fitnessintelligenced: false
-      com.apple.mlhostd: false
-      com.apple.biomesyncd: false
-      com.apple.appmanagedfeaturesd: false
-      com.apple.eligibilityd: false
-      com.apple.icloudsubscriptionoptimizerd: false
-      com.apple.newsd: false
-      com.apple.gamekitservice: false
-      com.apple.shazamd: false
-      com.apple.videosubscriptionsd: false
-      com.apple.gamed: false
-      com.apple.racoon: false
-      com.apple.wapic: false
-      com.apple.wifi.wapic: false
-      com.apple.printd: false
-      com.apple.duetexpertd: false
-      com.apple.coreduetd: false
-      com.apple.DuetHeuristic-BM: false
-      com.apple.DuetHeuristic-BM.Baseband: false
-      com.apple.parsecd: false
-      com.apple.assistant_service: false
-      com.apple.assistantd: false
-      com.apple.voiced: false
+      com.apple.batteryintelligenced: true
+      com.apple.anomalydetectiond: true
+      com.apple.fitnessintelligenced: true
+      com.apple.mlhostd: true
+      com.apple.biomesyncd: true
+      com.apple.appmanagedfeaturesd: true
+      com.apple.eligibilityd: true
+      com.apple.icloudsubscriptionoptimizerd: true
+      com.apple.newsd: true
+      com.apple.gamekitservice: true
+      com.apple.shazamd: true
+      com.apple.videosubscriptionsd: true
+      com.apple.gamed: true
+      com.apple.racoon: true
+      com.apple.wapic: true
+      com.apple.wifi.wapic: true
+      com.apple.printd: true
+      com.apple.duetexpertd: true
+      com.apple.coreduetd: true
+      com.apple.DuetHeuristic-BM: true
+      com.apple.DuetHeuristic-BM.Baseband: true
+      com.apple.parsecd: true
+      com.apple.assistant_service: true
+      com.apple.assistantd: true
+      com.apple.voiced: true
       com.apple.mocksynclocationd: false
-      com.apple.followupd: false
-      com.apple.itunescloudd: false
-      com.apple.familycircled: false
-      com.apple.familynotificationd: false
-      com.apple.symptomsd: false
-      com.apple.symptomsd-app: false
-      com.apple.sociald: false
-      com.apple.activitysharingd: false
-      com.apple.proactiveeventtrackerd: false
-      com.apple.biomed: false
-      com.apple.modelmanagerd: false
-      com.apple.mediaartworkd: false
-      com.apple.announced: false
-      com.apple.swiftuitracingsupport.xpc: false
-      com.apple.businessservicesd: false
-      com.apple.amsondevicestoraged: false
-      com.apple.asktod: false
-      com.apple.intelligencetasksd: false
-      com.apple.bookassetd: false
-      com.apple.bookdatastored: false
-      com.apple.callverificationd: false
-      com.apple.progressd: false
-      com.apple.contacts.donation-agent: false
-      com.apple.facemetricsd: false
-      com.apple.activityawardsd: false
+      com.apple.followupd: true
+      com.apple.itunescloudd: true
+      com.apple.familycircled: true
+      com.apple.familynotificationd: true
+      com.apple.symptomsd: true
+      com.apple.symptomsd-app: true
+      com.apple.sociald: true
+      com.apple.activitysharingd: true
+      com.apple.proactiveeventtrackerd: true
+      com.apple.biomed: true
+      com.apple.modelmanagerd: true
+      com.apple.mediaartworkd: true
+      com.apple.announced: true
+      com.apple.swiftuitracingsupport.xpc: true
+      com.apple.businessservicesd: true
+      com.apple.amsondevicestoraged: true
+      com.apple.asktod: true
+      com.apple.intelligencetasksd: true
+      com.apple.bookassetd: true
+      com.apple.bookdatastored: true
+      com.apple.callverificationd: true
+      com.apple.progressd: true
+      com.apple.contacts.donation-agent: true
+      com.apple.facemetricsd: true
+      com.apple.activityawardsd: true
       com.apple.gamepolicyd: false
-      com.apple.gamesaved: false
-      com.apple.healthd: false
-      com.apple.healtheventsd: false
-      com.apple.homeenergyd: false
-      com.apple.homeeventsd: false
-      com.apple.icloudmailagent: false
-      com.apple.jetpackassetd: false
+      com.apple.gamesaved: true
+      com.apple.healthd: true
+      com.apple.healtheventsd: true
+      com.apple.homeenergyd: true
+      com.apple.homeeventsd: true
+      com.apple.icloudmailagent: true
+      com.apple.jetpackassetd: true
       com.apple.maps.destinationd: false
-      com.apple.medialibraryd: false
-      com.apple.mediasetupd: false
-      com.apple.avatarsd: false
-      com.apple.shazameventsd: false
+      com.apple.medialibraryd: true
+      com.apple.mediasetupd: true
+      com.apple.avatarsd: true
+      com.apple.shazameventsd: true
       com.apple.managedconfiguration.passcodenagd: false
       com.apple.photoanalysisd: false
-      com.apple.callhistoryd: false
-      com.apple.synapse.contentlinkingd: false
-      com.apple.relatived: false
-      com.apple.accessibility.axremoted: false
-      com.apple.locationpushd: false
-      com.apple.riskdatad: false
-      com.apple.safarifetcherd: false
-      com.apple.Safari.SafeBrowsing.Service: false
-      com.apple.safetyalertsd: false
-      com.apple.safetycheckd: false
-      com.apple.sensorkitd: false
-      com.apple.cksharingmanagementd: false
-      com.apple.callintelligenced: false
-      com.apple.soundanalysisd: false
-      com.apple.speechmodeltrainingd: false
-      com.apple.sportsd: false
-      com.apple.stickersd: false
-      com.apple.reversetemplated: false
-      com.apple.naturallanguaged: false
-      com.apple.watchlistd: false
-      com.apple.webkit.webpushd: false
-      com.apple.webkit.adattributiond: false
-      com.apple.wifivelocityd: false
-      com.apple.nanobackupd: false
-      com.apple.ospredictiond: false
-      com.apple.betaenrollmentd: false
-      com.apple.carkitd: false
-      com.apple.storekitd: false
-      com.apple.geod: false
-      com.apple.Maps.mapspushd: false
+      com.apple.callhistoryd: true
+      com.apple.synapse.contentlinkingd: true
+      com.apple.relatived: true
+      com.apple.accessibility.axremoted: true
+      com.apple.locationpushd: true
+      com.apple.riskdatad: true
+      com.apple.safarifetcherd: true
+      com.apple.Safari.SafeBrowsing.Service: true
+      com.apple.safetyalertsd: true
+      com.apple.safetycheckd: true
+      com.apple.sensorkitd: true
+      com.apple.cksharingmanagementd: true
+      com.apple.callintelligenced: true
+      com.apple.soundanalysisd: true
+      com.apple.speechmodeltrainingd: true
+      com.apple.sportsd: true
+      com.apple.stickersd: true
+      com.apple.reversetemplated: true
+      com.apple.naturallanguaged: true
+      com.apple.watchlistd: true
+      com.apple.webkit.webpushd: true
+      com.apple.webkit.adattributiond: true
+      com.apple.wifivelocityd: true
+      com.apple.nanobackupd: true
+      com.apple.ospredictiond: true
+      com.apple.betaenrollmentd: true
+      com.apple.carkitd: true
+      com.apple.storekitd: true
+      com.apple.geod: true
+      com.apple.Maps.mapspushd: true
       com.apple.mediaplaybackd: false
-      com.apple.Safari.History: false
-      com.apple.wcd: false
-      com.apple.messagesescrowd: false
+      com.apple.Safari.History: true
+      com.apple.wcd: true
+      com.apple.messagesescrowd: true
   ClearScreenTimeAgentPlist:
     type: NullifyFileTweak
     enabled: false
 GNUGGET_VERSION: 10.1.1
 exported: true
-exported_at: 1798267720
+exported_at: 1798275411

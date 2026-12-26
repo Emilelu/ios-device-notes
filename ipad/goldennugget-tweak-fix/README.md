@@ -18,27 +18,19 @@ After applying a large GoldenNugget selection (30 registry tweaks plus the `Daem
 
 ### Blank widgets
 
-Two leftovers were stacked on top of each other:
+Five stale `true` values in `com.apple.chronod.plist`:
 
-1. **The `Daemons` block had disabled 173 of 181 launch daemons.** That list included the data sources the widgets need:
-   - `com.apple.UsageTrackingAgent` — Screen Time usage data
-   - `com.apple.coreduetd`, `com.apple.duetexpertd`, `com.apple.proactiveeventtrackerd` — widget suggestions and refresh scheduling
-   - `com.apple.geod` — location data used by Weather/Maps
-   - `com.apple.batteryintelligenced` — battery widget telemetry
+```
+DisablePlaceholders = true
+DisableSnapshots    = true
+DisableTimelines    = true
+disableAnimations   = true
+DisableLiveActivities = true
+```
 
-   With those stopped, SpringBoard still draws the widget frames but nothing feeds them.
+These are the tri-state "Stop Widget Placeholders / Snapshots / Timelines / Animations / Live Activities" switches. They had been written by an earlier apply and were not part of the current `AutoSave` selection (there they were `enabled = false`, `value = null`). GoldenNugget leaves existing plist keys untouched when a tri-state tweak is not active, so re-applying the visible selection never rewrote them. GoldenNugget's own warning for the related "Stop Saving Widget Images" switch says widgets may appear blank, outdated or drawn incorrectly; with all five flags set, every widget becomes a shell.
 
-2. **Five stale `true` values in `com.apple.chronod.plist`.** The device had:
-
-   ```
-   DisablePlaceholders = true
-   DisableSnapshots    = true
-   DisableTimelines    = true
-   disableAnimations   = true
-   DisableLiveActivities = true
-   ```
-
-   These are the tri-state "Stop Widget Placeholders / Snapshots / Timelines / Animations / Live Activities" switches. They had been written by an earlier apply and were not part of the current `AutoSave` selection (there they were `enabled = false`, `value = null`). GoldenNugget leaves existing plist keys untouched when a tri-state tweak is not active, so re-applying the visible selection never rewrote them. GoldenNugget's own warning for the related "Stop Saving Widget Images" switch says widgets may appear blank, outdated or drawn incorrectly; with all five flags set, every widget becomes a shell.
+The `Daemons` block was checked and ruled out: after clearing the five chronod flags, the original 173-of-181 daemon-disabled selection (and all 30 original tweaks) was re-applied and the widgets stayed normal (re-verified 16:54 and 16:56 on 2026-12-26). The daemon selection is kept exactly as the original config.
 
 ## Fix
 
@@ -47,19 +39,17 @@ Corrections on top of the original selection:
 | Change | Tweak(s) | Why |
 |---|---|---|
 | Turned off | `SBChamoisWindowingEnabled` | Restores the Full Screen / Windowed / Stage Manager picker. |
-| Turned off | `SBIgnoreMinimumRequiredSDKVersionForWidgets` | Defensive; keeps the widget compatibility check active while the widget stack is being restored. |
-| All daemons re-enabled | `Daemons` (181 values set to `false`; 173 previously `true`) | Bulk-disabling system daemons is not safe: it removes widget data providers and other core services. |
 | Forced to `false` | `DisablePlaceholders`, `DisableSnapshots`, `DisableTimelines`, `disableAnimations`, `DisableLiveActivities` | A tri-state tweak must be active with value `false` for GoldenNugget to write `false` over the stale `true` keys. |
 
-Kept unchanged from the original selection: the remaining 28 tweaks (Liquid Glass, resizable iPhone apps, sidebar, camera prewarm, AirDrop/AirPlay, tab bar, search/Spotlight options, screenshots, Siri suggestions, keyboard, and the Apple Watch version check). The corrected export is [`files/goldennugget-corrected-preset.yaml`](files/goldennugget-corrected-preset.yaml).
+Everything else is unchanged from the original selection: the other 29 enabled tweaks (including `SBIgnoreMinimumRequiredSDKVersionForWidgets`), and the `Daemons` block with its original 173 of 181 entries disabled. The corrected export is [`files/goldennugget-corrected-preset.yaml`](files/goldennugget-corrected-preset.yaml).
 
 ## Verification
 
 After applying the corrected preset and rebooting (DDI remounted afterwards):
 
-- Widgets render with live data: Weather 11 °C, Calendar December, Batteries 98 % / 86 % / 81 %, Screen Time 3 h 17 min. The value updates after unlocking again.
+- Widgets render with live data: Weather 11 °C, Calendar December, Batteries 100 % / 45 % / 81 %, Screen Time 6 h 46 min. The value updates after unlocking again.
 - Settings → マルチタスクとジェスチャ (Multitasking & Gestures): フルスクリーンアプリ (Full Screen Apps) is checked; ウィンドウ表示アプリ (Windowed Apps) and ステージマネージャ (Stage Manager) are selectable.
-- `SBChamoisWindowingEnabled = false` in Managed Preferences; all five chronod keys are `false`.
+- `SBChamoisWindowingEnabled = false` in Managed Preferences; all five chronod keys are `false`; `Daemons` still has 173 of 181 entries disabled, as in the original selection.
 - The device offers the three display modes again after a reboot, not just in the current session.
 
 ## Reproduction
@@ -86,11 +76,11 @@ After applying the corrected preset and rebooting (DDI remounted afterwards):
 
 - Re-enable `SBChamoisWindowingEnabled` to return to the window-mode behaviour. This re-breaks the Full Screen / Stage Manager picker, so it is not recommended on this iPad.
 - If the five chronod flags are set back to `true`, widgets return to empty shells. To clear them again, set each tri-state tweak to an explicit `false` and apply; merely turning the switches off is not enough because disabled tri-state tweaks do not write to the device.
-- Re-disabling daemons is possible from the `Daemons` tab, but keep at least `UsageTrackingAgent`, `coreduetd`, `duetexpertd`, `proactiveeventtrackerd`, `geod`, `batteryintelligenced`, and the other widget-related services enabled. The previous 173-daemon selection is not a safe debloat profile.
+- The daemon selection is unchanged, so there is nothing to roll back there.
 
 ## What did not work
 
-- Re-enabling the daemons alone did not restore widgets; the stale chronod flags still suppressed every timeline.
+- Re-enabling every daemon (an early, over-broad attempt) did not restore widgets — the stale chronod flags still suppressed every timeline. That attempt was reverted; the original 173-daemon selection is intact and works.
 - Re-applying the current `AutoSave` selection did not clear the chronod flags, because the five tri-state entries were inactive and therefore not written.
 - `GoldenNugget.exe reset --springboard` failed with `BackupError: restore failed, device error code 1`; it is not a usable shortcut for this state.
 
@@ -101,5 +91,5 @@ After applying the corrected preset and rebooting (DDI remounted afterwards):
 
 ## Files
 
-- [`files/goldennugget-corrected-preset.yaml`](files/goldennugget-corrected-preset.yaml) — GoldenNugget v3 preset export of the corrected selection (34 enabled entries: 33 tweaks + `Daemons`).
+- [`files/goldennugget-corrected-preset.yaml`](files/goldennugget-corrected-preset.yaml) — GoldenNugget v3 preset export of the corrected selection (35 enabled entries: 34 tweaks + `Daemons`; 173 of 181 daemons disabled).
 - [`files/changes.md`](files/changes.md) — human-readable diff against the original selection.
