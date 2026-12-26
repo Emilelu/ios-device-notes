@@ -1,7 +1,8 @@
-# GoldenNugget iPad fixes: blank widgets, Stage Manager, hidden apps, TIM black screen
+﻿# GoldenNugget iPad fixes: blank widgets, Stage Manager, hidden apps, TIM black screen, Screen Time
 
 **Device / OS:** iPad Pro 11-inch (`iPad8,3`), iPadOS 26.7.5 (23H250). Model and OS only; identifiers omitted.
 **GoldenNugget:** 10.1.1
+**Final preset (2026-12-27 03:52):** [files/goldennugget-corrected-preset.yaml](files/goldennugget-corrected-preset.yaml) - 169 of 181 daemons disabled. Must stay enabled: `com.apple.UsageTrackingAgent`, `com.apple.coreduetd`, `com.apple.biomed`, `com.apple.duetexpertd` (hidden-app fix). `com.apple.biomesyncd` stays disabled.
 
 ## Symptom
 
@@ -100,11 +101,35 @@ After applying the corrected preset and rebooting (DDI remounted afterwards):
 
 ## Notes
 
-- Upstream gap: GoldenNugget 10.1.1 does not document this side effect. Its UI calls `DuetExpert` "Disable Activity Prediction Helper"; the description only says "Interrupts activity-based suggestions and background task scheduling." The in-repo daemon audit only checks boot stability. No existing issue found in GoldensHQ/GoldenNugget for duetexpertd / hidden apps — worth reporting upstream.
+- Upstream gap: GoldenNugget 10.1.1 does not document this side effect. Its UI calls `DuetExpert` "Disable Activity Prediction Helper"; the description only says "Interrupts activity-based suggestions and background task scheduling." The in-repo daemon audit only checks boot stability. Filed upstream as GoldensHQ/GoldenNugget issue #108 (2026-12-26, by Emilelu): https://github.com/GoldensHQ/GoldenNugget/issues/108 — Screen Time addendum appended as a comment: https://github.com/GoldensHQ/GoldenNugget/issues/108#issuecomment-8101994020
 - `WatchOSCompatibility` in the preset carries GoldenNugget's fixed placeholder UUIDs (the tweak factory's own values), not device identifiers.
 - The preset header keeps only the model (`iPad8,3`) and OS version (`iPadOS 26.7.5`); no UDID, Apple Account or backup path is included.
 
+## 2026-12-27 follow-up: Screen Time stopped counting
+
+`com.apple.UsageTrackingAgent` was included in the original Daemons selection (`true` = disabled) and left disabled in the corrected preset. Verified on-device 02:23: `dvt proclist` has 512 processes — `ScreenTimeAgent` (pid 201), `chronod` and `duetexpertd` are running, but `UsageTrackingAgent` is absent (0 matches). `ClearScreenTimeAgentPlist` is disabled (`enabled: false`), so it is not the cause. Re-enabled in the preset (`false`); applied 2026-12-27 02:29 via `ipad-screentime-fix-2026-12-27`. After reboot and unlock, `dvt proclist` shows `UsageTrackingAgent` pid 273 — verified running — alongside ScreenTimeAgent pid 219 and chronod pid 106. With this change the corrected preset has 171 of 181 daemons disabled.
+
+Still not counting after that. Next candidate: `com.apple.coreduetd` (GoldenNugget group description: "Disable CoreDuet (Battery/Usage Statistics)"). Set `false` in preset; applied 2026-12-27 02:51 via `ipad-screentime-fix-v2-2026-12-27`; post-reboot `dvt proclist` shows coreduetd pid 152, UsageTrackingAgent pid 312, ScreenTimeAgent pid 217. Result: no change — other devices' usage is visible but iPad local usage still not counted (iCloud sync OK, local path broken). Next candidate `com.apple.biomesyncd` -> false, applied 02:57 via `ipad-screentime-fix-v3-2026-12-27`; post-reboot biomesyncd pid 199, coreduetd 152, UsageTrackingAgent 322, ScreenTimeAgent 214. Result: no change, also toggling App & Website Activity off/on did not help. Finally applied v4 (`goldennugget-screentime-fix-v4-all-daemons.yaml`, 03:08) which re-enables all 181 daemons to stock: user confirms Screen Time starts counting. So the cause is another daemon still in the disabled set — not UsageTrackingAgent/CoreDuet/Biomesyncd alone. Keep all daemons at stock for now; exact culprit still needs bisection.
+
+## 2026-12-27 follow-up: upstream docs/issues
+
+Upstream docs/issues do not name the exact remaining culprit, but they narrow the path. Nugget issue [#828](https://github.com/leminlimez/Nugget/issues/828) reports the fix for Screen Time damage: leave `UsageTrackingAgent` and `ScreenTimeAgent` on default, then enable the option to clear `ScreenTimeAgent.plist`. GoldenNugget issues [#20](https://github.com/GoldensHQ/GoldenNugget/issues/20) and [Nugget #584](https://github.com/leminlimez/Nugget/issues/584) report Screen Time / usage toggles causing freezes and failed re-enable. Current GoldenNugget source (`daemons_tweak.py`, `additional_daemon_controls.py`) lists `screentimeagent` / `screentimed` as directly "Disrupts Screen Time tracking and limits", but neither is present in this iPad's 181-entry preset. Source also classifies `UsageTrackingAgent`, `CoreDuet`, `biomesyncd`, `biomed`, `proactiveeventtrackerd`, `DuetHeuristic`, and `DuetExpert` as analytics/activity/suggestion data paths. Since UsageTrackingAgent/CoreDuet/biomesyncd were already re-enabled without effect, the next documented-narrow candidates are `com.apple.biomed`, `com.apple.proactiveeventtrackerd`, and `com.apple.DuetHeuristic-BM` / `.Baseband`.
+
 ## Files
 
-- [`files/goldennugget-corrected-preset.yaml`](files/goldennugget-corrected-preset.yaml) — GoldenNugget v3 preset export of the corrected selection (35 enabled entries: 34 tweaks + `Daemons`; 172 of 181 daemons disabled).
+- [`files/goldennugget-corrected-preset.yaml`](files/goldennugget-corrected-preset.yaml) — FINAL corrected selection after 2026-12-27 Screen Time follow-up (35 enabled entries: 34 tweaks + `Daemons`; 169 of 181 daemons disabled; see v11).
 - [`files/changes.md`](files/changes.md) — human-readable diff against the original selection.
+
+## 2026-12-27 bisection result: culprit = com.apple.biomed
+
+Bisection after v4 all-stock success (user reports each step): v5 disabled biomed + proactiveeventtrackerd + DuetHeuristic-BM + DuetHeuristic-BM.Baseband -> Screen Time stopped. v6 re-enabled DuetHeuristic pair, left biomed + proactiveeventtrackerd disabled -> still stopped. v7 re-enabled proactiveeventtrackerd, left only com.apple.biomed disabled -> still stopped. Therefore com.apple.biomed is the culprit: disabling it alone stops Screen Time local recording. Re-applied v4 (181/181 daemons enabled) to restore counting; do not disable com.apple.biomed in future presets.
+
+## 2026-12-27 v8: restore previous daemon disables except biomed
+
+After biomed was identified, restored the previous daemon-disable set (goldennugget-corrected-preset.yaml baseline: 169 disabled) with only com.apple.biomed set to false (not disabled) and biomesyncd left enabled -> v8 has 168 of 181 disabled. Applied 03:41 via ipad-screentime-fix-v8-2026-12-27; user confirms Screen Time is still counting. This confirms com.apple.biomed is the only blocker among the restored set. biomesyncd does not need to be enabled for seeing other devices' usage: at 02:55 (v2) other devices' time was visible while biomesyncd was still disabled.
+
+## 2026-12-27 v9/v10: coreduetd is required; duetexpertd and biomesyncd are safe to disable
+
+v9 = v8 with coreduetd + duetexpertd + biomesyncd set to true (disabled) -> user: iPad stopped counting. v10 = v9 but coreduetd false (re-enabled), duetexpertd and biomesyncd still disabled -> user: counting restored. Therefore coreduetd is a second required daemon for Screen Time local recording; duetexpertd and biomesyncd are not required by Screen Time.
+
+v10 was an intermediate test, not the final state: leaving duetexpertd disabled re-breaks the hidden-app bug above. v11 = v10 with duetexpertd false (re-enabled), biomesyncd stays disabled -> FINAL: 169 of 181 daemons disabled. Must stay enabled: UsageTrackingAgent, coreduetd, biomed, duetexpertd; biomesyncd stays disabled. Applied 2026-12-27 03:52 via ipad-screentime-fix-v11-2026-12-27; goldennugget-corrected-preset.yaml was overwritten to v11.

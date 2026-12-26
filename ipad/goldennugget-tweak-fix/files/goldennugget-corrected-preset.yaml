@@ -1,4 +1,4 @@
-HEADER:
+﻿HEADER:
   PresetVersion: 3
   GNVersion: 10.1.1
   Device: iPad8,3
@@ -1477,7 +1477,7 @@ tweaks:
       com.apple.sysdiagnose: true
       com.apple.sysdiagnose.darwinos: true
       com.apple.sysdiagnose_helper: true
-      com.apple.UsageTrackingAgent: true
+      com.apple.UsageTrackingAgent: false
       com.apple.promotedcontentd: true
       com.apple.adprivacyd: true
       com.apple.adservicesd: true
@@ -1568,7 +1568,7 @@ tweaks:
       com.apple.wifi.wapic: true
       com.apple.printd: true
       com.apple.duetexpertd: false
-      com.apple.coreduetd: true
+      com.apple.coreduetd: false
       com.apple.DuetHeuristic-BM: true
       com.apple.DuetHeuristic-BM.Baseband: true
       com.apple.parsecd: true
@@ -1585,7 +1585,7 @@ tweaks:
       com.apple.sociald: true
       com.apple.activitysharingd: true
       com.apple.proactiveeventtrackerd: true
-      com.apple.biomed: true
+      com.apple.biomed: false
       com.apple.modelmanagerd: true
       com.apple.mediaartworkd: true
       com.apple.announced: true
