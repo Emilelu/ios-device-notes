@@ -90,12 +90,12 @@ Two layers:
 2. **Daily Shortcuts automation** — the reliable path:
    1. Shortcuts app → **Automation** → **+** → Personal Automation → **Time of Day** (daily) → pick a time when the device is normally unlocked → **Run Immediately**.
    2. Add Action → search **LocalDevVPN** → choose the **LocalDevVPN** action and set **Operation** to **Enable**. (If the action is missing, keep the VPN connected before the trigger.)
-   3. Add Action → **Wait** → 5 seconds. SideStore checks for a utun interface before it makes a request, so VPN On Demand cannot start the tunnel in time for that check.
-   4. Add Action → **Open URLs** → `sidestore://` → then add **Wait** 3 seconds. The integrated build registers the `sidestore` scheme on the LiveContainer host; this brings the built-in SideStore process up with its keychain available.
+   3. Add Action → **Open URLs** → `sidestore://`. The integrated build registers the `sidestore` scheme on the LiveContainer host; this brings the built-in SideStore process up with its keychain available.
+   4. Add Action → **Wait** → 15 seconds. This one wait covers both the LocalDevVPN tunnel coming up and SideStore starting; SideStore checks for a utun interface before it makes a request, so VPN On Demand cannot start the tunnel in time for that check.
    5. Add Action → search **Refresh All Apps** → choose the **LiveContainer** action.
    6. Run while the device is unlocked. A locked device fails before the refresh with `RemotePairingError 1016`, and a headless run can fail with `You are not signed in` or a session-expired error.
 
-   The intent (`RefreshAllIntent`) belongs to LiveContainer; it starts the built-in SideStore through the LiveProcess extension. If it reports `Unable to locate LiveProcess bundle`, reinstall LiveContainer+SideStore keeping all extensions.
+   The intent (`RefreshAllIntent`) belongs to LiveContainer; it starts the built-in SideStore through the LiveProcess extension. If it reports `Unable to locate LiveProcess bundle`, reinstall LiveContainer+SideStore keeping all extensions. The order tested on both devices on 2026-12-26: **Enable LocalDevVPN → Open URLs `sidestore://` → Wait 15 s → Refresh All Apps**; both devices then report "All apps have been refreshed."
 
 ### When the daily shortcut fails
 
