@@ -6,4 +6,4 @@ Shared setup (DDI mount, sideloading lara, helper scripts): [shared/README.md](.
 
 | Task | What it is | Date |
 |---|---|---|
-| _none yet_ | | |
+| [goldennugget-tweak-fix](goldennugget-tweak-fix/) | GoldenNugget on iPad: blank widgets from stale chronod flags + 173 disabled daemons, and a locked Stage Manager/Full Screen picker; corrected preset included | 2026-12-26 |

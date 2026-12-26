@@ -88,11 +88,27 @@ Two layers:
 
 1. **SideStore Background Refresh** — on by default (`isBackgroundRefreshEnabled` default `true`); the switch is Settings → Refreshing Apps → Background Refresh. Also turn on the iOS switch **Settings → General → Background App Refresh → LiveContainer → ON** (needs **WLAN**); refreshing wants Wi-Fi and the VPN.
 2. **Daily Shortcuts automation** — the reliable path:
-   1. Shortcuts app → **Automation** → **+** → Personal Automation → **Time of Day** (daily) → pick a time → **Run Immediately**.
-   2. Add Action → search **Refresh All Apps** → choose the **LiveContainer** action.
-   3. Done.
+   1. Shortcuts app → **Automation** → **+** → Personal Automation → **Time of Day** (daily) → pick a time when the device is normally unlocked → **Run Immediately**.
+   2. Add Action → search **LocalDevVPN** → choose the **LocalDevVPN** action and set **Operation** to **Enable**. (If the action is missing, keep the VPN connected before the trigger.)
+   3. Add Action → **Wait** → 5 seconds. SideStore checks for a utun interface before it makes a request, so VPN On Demand cannot start the tunnel in time for that check.
+   4. Add Action → **Open URLs** → `sidestore://` → then add **Wait** 3 seconds. The integrated build registers the `sidestore` scheme on the LiveContainer host; this brings the built-in SideStore process up with its keychain available.
+   5. Add Action → search **Refresh All Apps** → choose the **LiveContainer** action.
+   6. Run while the device is unlocked. A locked device fails before the refresh with `RemotePairingError 1016`, and a headless run can fail with `You are not signed in` or a session-expired error.
 
    The intent (`RefreshAllIntent`) belongs to LiveContainer; it starts the built-in SideStore through the LiveProcess extension. If it reports `Unable to locate LiveProcess bundle`, reinstall LiveContainer+SideStore keeping all extensions.
+
+### When the daily shortcut fails
+
+The daily automation can fail while a manual **Refresh Apps** inside SideStore succeeds. The failure is usually visible in the newest `console_*.log` under `Documents/SideStore/Documents/ConsoleLogs/` in the LiveContainer container. Signatures seen here on 2026-12-26:
+
+| Log signature | Cause | Fix |
+|---|---|---|
+| `VPN Connection Error: No utun interface detected — LocalDevVPN is not connected` | The shortcut ran while LocalDevVPN was off. SideStore checks for a utun interface before sending any traffic, so Connect On Demand never gets a chance to bring the VPN up. | Add the **LocalDevVPN → Enable** action and a short **Wait** before Refresh All Apps (steps above). |
+| `Your session has expired. Please log in. (-1)` with `SideSign.ServerError code 3` | The headless refresh used a stale Apple session. The same refresh succeeds after SideStore has been opened. | Add **Open URLs → `sidestore://`** and a short **Wait** before Refresh All Apps (steps above), and run the automation while the device is unlocked. If it persists, open SideStore once, sign in, and verify the anisette settings in Troubleshooting 2. |
+| `You are not signed in` or "two-factor authentication required" | The App Intent ran while the SideStore process was not alive, so it could not reach the session/keychain. | Same `sidestore://` step. See [SideStore #1584](https://github.com/SideStore/SideStore/issues/1584), [#1436](https://github.com/SideStore/SideStore/issues/1436), [LiveContainer #929](https://github.com/LiveContainer/LiveContainer/issues/929) and [#1010](https://github.com/LiveContainer/LiveContainer/issues/1010). |
+| `RemotePairingError 1016` / `The device has not been unlocked recently` | The automation fired while the device was locked. | Run the trigger while the device is in use (or unlock it first). See [SideStore #1723](https://github.com/SideStore/SideStore/issues/1723). |
+
+A useful check is the log line `minimuxer ... probable-vpn derived peer IP`; when it is `nil` or `No utun interface detected`, the VPN was not up before the refresh.
 
 ### What Refresh All Apps actually refreshes
 

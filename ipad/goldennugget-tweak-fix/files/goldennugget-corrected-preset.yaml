@@ -1,0 +1,1658 @@
+HEADER:
+  PresetVersion: 3
+  GNVersion: 10.1.1
+  Device: iPad8,3
+  OSVersion: iPadOS 26.7.5
+  Includes: 3
+metadata:
+  version: 3
+  description: User config minus SBChamoisWindowingEnabled/SBIgnoreMinimumRequiredSDKVersionForWidgets; widget-stop flags
+    forced off; all daemons enabled
+  device_model: iPad8,3
+  ios_version: 26.7.5
+  created_at: 1798267719
+  updated_at: 1798267719
+  tags:
+  - ipad
+  - corrected
+tweaks:
+  Templates:
+    type: TemplatesTweak
+    enabled: false
+    templates: []
+  StatusBar:
+    type: StatusBarTweak
+    enabled: false
+    silly_mode: false
+    override_data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+    ringer_silence_hidden: false
+  IconThemes:
+    type: IconThemesTweak
+    enabled: false
+    themes: []
+  PosterKitOverrides:
+    type: PosterKitOverrides
+    enabled: false
+    value: {}
+  SBHomeScreenWallpapers:
+    type: WallpaperPreferencesTweak
+    enabled: false
+    value:
+      none:
+        SBWallpaperHasVideoKey: false
+        SBWallpaperMagnifyEnabledKey: false
+        SBWallpaperParallaxFactorKey: 1
+        SBWallpaperPortraitKey: true
+        SBWallpaperStillTimeInVideoKey: 0
+        SBWallpaperSupportsCroppingKey: false
+        SBWallpaperZoomScaleKey: 1
+        kSBProceduralWallpaperHomeUserSetKey: false
+  SBLockScreenWallpapers:
+    type: WallpaperPreferencesTweak
+    enabled: false
+    value:
+      none:
+        SBWallpaperHasVideoKey: false
+        SBWallpaperMagnifyEnabledKey: false
+        SBWallpaperParallaxFactorKey: 1
+        SBWallpaperPortraitKey: true
+        SBWallpaperStillTimeInVideoKey: 0
+        SBWallpaperSupportsCroppingKey: false
+        SBWallpaperZoomScaleKey: 1
+        kSBProceduralWallpaperHomeUserSetKey: false
+  LimitDisplayRefreshRate:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SiriAI:
+    type: SiriAITweak
+    enabled: false
+  ResetSiriAIOverrides:
+    type: SiriAITweak
+    enabled: false
+  SBChamoisWindowingEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: false
+  SBChamoisHideDockExternal:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBChamoisHideStripsExternal:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBDisableCaptureButton:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBDisableProximity:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBSuppressScreenSharingStatusBarOverridePreferenceKey:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCarPlayShowOptimalCellData:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBDisableHomeButton:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBForceAllPhoneAppsToBeResizableOnPad:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBForceAllPhoneAppsToBeResizableOnResizableDisplays:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBScreenLongevityDimInterval:
+    type: ResettableNumericPreferenceTweak
+    enabled: false
+    value: 60.0
+  SBPhoneInitiatedAppResizeWidth:
+    type: ResettableNumericPreferenceTweak
+    enabled: false
+    value: 390.0
+  SBPhoneInitiatedAppResizeHeight:
+    type: ResettableNumericPreferenceTweak
+    enabled: false
+    value: 844.0
+  SBCaptureButtonAssociatedAppBundleIdentifier:
+    type: OptionalBundlePreferenceTweak
+    enabled: false
+    value: ''
+  DisableControlSymbolAnimations:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  NavigationBarBackButtonShowsContextMenu:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBAppIconForceTouchAnimationDurationMultiplier:
+    type: ResettableNumericPreferenceTweak
+    enabled: false
+    value: 0.5
+  SBQuickActionAnimationDuration:
+    type: ResettableNumericPreferenceTweak
+    enabled: false
+    value: 0.1
+  SBAppIconForceTouchEnableUIPreviewInteractionAnimations:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  DisableIconGlassOutline:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: false
+  SBBacklightLevel2:
+    type: ResettableNumericPreferenceTweak
+    enabled: false
+    value: 0.5
+  SBAppLibraryInDockEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBRecentsEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBAlwaysOnTapToInteract:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBAlwaysOnSwipeToUnlock:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBAndromedaDebugColors:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBUseAlwaysOnBrightnessCurve:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBEnforceOverallAPLLimit:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShouldAddDefaultWidgetsToHomeScreen:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShouldUpgradeEnableWidgetSuggestions:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShouldResetDefaultTodayList:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShouldResetStackForDefaultTodayList:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCaptureButtonAllowLaunchIfUnobstructionOccursWhileButtonDown:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCaptureButtonAllowLaunchIfUnobstructionOccursPromptlyAfterButtonUp:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBEnableExtraBacklightLogging:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShouldLaunchWithMallocStackLogging:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBDisableAutomaticMallocStackLogging:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBDisableIdleSleep:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBSystemGestureLogging:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  AMBumpToWakeEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBMenuBarDemoMode:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0
+  SBStatusBarishLogOptions:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0
+  SBTrackpadSwitcherGesturesEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBDisableHomeButtonDoublePress:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  AMAmbientIgnoreBatteryCharging:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  AMAlwaysUpdateIconModelOnAmbientWidgetLayoutChange:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBHideNotifications:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShowQuickNoteFingerGestureRecognizer:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCoverSheetForceWakeToMaps:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBFolderViewSuppressSetCurrentPage:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBHomeSidebarIsPinned:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBIgnoreCaptureApplicationLaunchMonitor:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShouldShowSplitPeekEducation:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShouldShowSlideOverPeekEducation:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBHomeShouldShowLibraryEducationView:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBShouldShowWidgetIntroductionPage:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBExternalDisplayContentsScaleAndDontFileRadars:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  SBDisableLiveIcons:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: false
+  SBDisableIconFlyInAnimation:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: false
+  SBDisableParallaxOnPageControl:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: false
+  SBHideReportWidgetStackRotationQuickAction:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBWidgetSnapshottingEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: false
+  SBCoverSheetPrewarmCameraOnSwipe:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBCoverSheetPrelaunchCameraOnSwipe:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBCoverSheetPrewarmCameraOnButtonTouch:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBCoverSheetPrelaunchCameraOnButtonTouch:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBSuppressNoSimAlert:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBIgnoreMinimumRequiredSDKVersionForWidgets:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: false
+  SBPIPInitiallyUsesMinimumPreferredContentSize:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBDisableAsyncRenderingSurfaceRetention:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBEnableDynamicJetsamLimits:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBKillableInAppSwitcher:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBChamoisHideStrips:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBChamoisHideDock:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBBackgroundNethermostWindows:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBFlexibleWindowingManualStageCreationShouldRestorePreviousOpenWindows:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCoverSheetUseDefaultsValuesForCameraPrewarm:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBMaxIconListCount:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0
+  SBCoverSheetCameraPrewarmThreshold:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.05
+  SBCoverSheetCameraPrelaunchThreshold:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.05
+  SBCoverSheetPlayerTimeout:
+    type: BasicPlistTweak
+    enabled: false
+    value: -1.0
+  SBSuppressAppShortcutTruncation:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShouldInsertDownloadFileStackIconToFloatingDock:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCoverSheetProportionalAdaptiveTime:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBNotificationCenterUseDuet:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBBatteryWidgetAlwaysAvailable:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBAlwaysAllowLongLookGesture:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBWantsManyForegroundWindows:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCameraShutterButtonShouldUsePocketDetection:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBDismissControlCenterElsewhereOnPresentation:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCameraShutterButtonLongPressTimeout:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.25
+  SBCameraShutterButtonLongPressCancellationTimeout:
+    type: BasicPlistTweak
+    enabled: false
+    value: 2.0
+  SBForceMedusaAdoption:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBIgnoreSBUsesNetwork:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  SBWidgetLogging:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBHijackSpotlightButtonActionForPrototyping:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBPIPVisualizeKeyboardFrame:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBPIPVisualizePositionRegions:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBPostModernRotationForciblyEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCoverSheetDisableDeviceMotionEffectPerformanceOptimizations:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBAlwaysShowSystemApertureOnClonedDisplays:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBEnableSystemApertureStateCollection:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShowRSSI:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShowThermalWarning:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShowStatusBarOverridesForRecording:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBAlwaysAllowDefaultAction:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBSimulateCaptureButtonUsingActionButton:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBDisablePreLaunchCaptureButtonSuppression:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCaptureButtonDisableWakeWhenDim:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCaptureButtonDisableStationaryDetection:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCaptureButtonDisableDirectLaunchAfterUnsuppress:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBCaptureButtonEnableCameraPose:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBBundleIdentifierToForceHomeAffordanceInset:
+    type: OptionalBundlePreferenceTweak
+    enabled: false
+    value: ''
+  SBSwitcherBottomEdgeGestureSwipeCount:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0
+  SBNotificationVisibleIdleTimer:
+    type: BasicPlistTweak
+    enabled: false
+    value: 8.0
+  SBMainDisplayDarkeningPercentage:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  SolariumEnableHomeScreenExteriorEffects:
+    type: ReversibleBooleanPlistTweak
+    enabled: false
+    value: null
+  SolariumNoBlurReducedFrost:
+    type: ReversibleBooleanPlistTweak
+    enabled: false
+    value: false
+  ReduceHighlightingEffectsEnabled:
+    type: ReversibleBooleanPlistTweak
+    enabled: false
+    value: null
+  ForceSolariumFallback:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  IgnoreSolariumLinkedOnCheck:
+    type: BasicPlistTweak
+    enabled: true
+    value: true
+  ForceSolariumIntelligence:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  ForceEnhancedSpeculars:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  UISolariumFallback:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  IgnoreSolariumHardwareCheck:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  IgnoreSolariumOptOut:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisallowGlassButtons:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisallowGlassLockScreen:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  DisableSpecularEverywhere:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NoLiquidClock:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NoLiquidDock:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisableSpecularMotion:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisableOuterRefraction:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisableSolariumHDR:
+    type: BasicPlistTweak
+    enabled: false
+    value: false
+  DisableWidgetSpecular:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisableDockSpecular:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisableFolderSpecular:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  ExcludeClearGlassShadows:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  ExcludeDockShadow:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  ExcludeSearchShadow:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  UseFlatIconsEverywhere:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  FlexiGlassMacOS:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  FlexiGlassMacOSPointer:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  InvisibilitySuppressesGlass:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  EnableGlassEffectBridgeLayers:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  EnableGaussianGlassEffectBridgeLayers:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  UnifiedSystemBackgroundColorsEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  UnaryGlassContainerEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  EnableSolariumCompactChrome:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisableSolariumCompactChrome:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumIncreasedDiffusion:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumUseDisplayAngle:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumTintMask:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumBackgroundFilter:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumHighlightWhite:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  SolariumHierarchicalStyle:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1
+  GlassHierarchicalStyle:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1
+  GlassVisualDebug:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  GlassVisualWarnings:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  BlurFillExperiment:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  AdaptiveGlassHysteresisDarkRange:
+    type: BasicPlistTweak
+    enabled: false
+    value: ''
+  AdaptiveGlassHysteresisLightRange:
+    type: BasicPlistTweak
+    enabled: false
+    value: ''
+  CalistogaLargeRefraction:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  CalistogaRegularClearer:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  CalistogaBackdropMarginIncludesBlur:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  CalistogaAllowLumaTracking:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  CalistogaSidebarAccentOpacity:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  CalistogaPerceptualBackdropScale:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  CalistogaKeyboardGlass:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  CalistogaCameraGlass:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  FloatingContentViewSpecularHighlightOpacity:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  FloatingContentViewUnfocusedBorderOpacity:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  FloatingContentViewUnfocusedBorderWidth:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  FloatingContentViewEnableBackgroundFills:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  FloatingContentViewDebugBackgroundFills:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  FloatingContentViewPunchoutShadow:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  FloatingContentViewModifyTransformMode:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1
+  FloatingContentViewOverrideRotationX:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  FloatingContentViewOverrideRotationY:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  FloatingContentViewOverrideTranslationX:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  FloatingContentViewOverrideTranslationY:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  FloatingContentViewModifyRotationStrength:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  FloatingContentViewModifyTranslationStrength:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  FocusSpecularHighlightMaxSize:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  FocusSpecularHighlightScaleFactor:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  FocusSpecularHighlightSensitivity:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  FocusSpecularHighlightNormalizedPositionX:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.5
+  FocusSpecularHighlightNormalizedPositionY:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.5
+  NewStackedImageRenderingEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NewStackedImageFiltersEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NewStackedImage3DTransformsEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NewStackedImage3DTransformedGlassLayer:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NewStackedImageSpecularEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NewStackedImageSpecularOpacity:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  NewStackedImageRadiosityEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NewStackedImageForceAdjustMotionForSize:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NewStackedImageForceDefaultScaleSizeIncrease:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NewStackedImageInnerParallaxScale:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  NewStackedImageAsymmetricScale:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  NewStackedImageProgressiveScale:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  NewStackedImageAdditionalTranslation:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  NewStackedImageFocusedAdditionalScaleAmount:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  StackedImageContainerDefaultMaxDepth:
+    type: BasicPlistTweak
+    enabled: false
+    value: 20.0
+  StackedImageContainerDefaultRotationX:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  StackedImageContainerDefaultRotationY:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  StackedImageContainerDefaultTranslationX:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  StackedImageContainerDefaultTranslationY:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  StackedImageContainerModifyMaxDepthStrength:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  StackedImageContainerModifyRotationStrength:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  StackedImageContainerModifyTranslationStrength:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  StackedImageContainerModifyInnerParallaxScaleStrength:
+    type: BasicPlistTweak
+    enabled: false
+    value: 1.0
+  StackedImageContainerModifyTransformMinWidth:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  StackedImageContainerModifyTransformMaxWidth:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  StackedImageContainerModifyTransformMinHeight:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  StackedImageContainerModifyTransformMaxHeight:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  LockScreenFootnote:
+    type: BasicPlistTweak
+    enabled: false
+    value: ''
+  WatchOSCompatibility:
+    type: AdvancedPlistTweak
+    enabled: true
+    value:
+      IOS_PAIRING_EOL_MIN_PAIRING_COMPATIBILITY_VERSION_CHIPIDS: ''
+      maxPairingCompatibilityVersion: 37
+      lastRestoreIdentifier: CD97EEB8-BCD2-486B-BC13-C384E6B916C4
+      minPairingCompatibilityVersionWithChipID: 1
+      lastRestoreIdentifier_state: 0
+      AdvertisingIdentifierSeed: 85E70251-1960-4DA0-A321-B68AC118FAB5
+      minPairingCompatibilityVersion: 1
+  AirDropDisableTimeLimit:
+    type: BasicPlistTweak
+    enabled: true
+    value: true
+  SBDontLockAfterCrash:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SBDontDimOrLockOnAC:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SBHideLowPowerAlerts:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SBHideACPower:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SBNeverBreadcrumb:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SBShowSupervisionTextOnLockScreen:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  AirplaySupport:
+    type: BasicPlistTweak
+    enabled: true
+    value: true
+  SBMinimumLockscreenIdleTime:
+    type: BasicPlistTweak
+    enabled: false
+    value: 5
+  SBAlwaysShowSystemApertureInSnapshots:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  HideDICompletely:
+    type: ReversibleBooleanPlistTweak
+    enabled: false
+    value: null
+  SBShowAuthenticationEngineeringUI:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  KeyboardShouldSplitInDefaultContext:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  KeyboardShouldSplitInSplitPreferringContext:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  UIKeyboardPersistentSplitProgress:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  UIKeyboardPersistentSplitLock:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  UseFloatingTabBar:
+    type: BasicPlistTweak
+    enabled: true
+    value: false
+  SBDisableIconParallax:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SBHideSearchAffordance:
+    type: BasicPlistTweak
+    enabled: false
+    value: false
+  SBHomeScreenShowsSearchButton:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBBuildNumber:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  RTL:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  LTR:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SBIconVisibility:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  iMessageDiagnosticsEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  IDSDiagnosticsEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  VCDiagnosticsEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  AccessoryDeveloperEnabled:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisableSecondsHand:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisableSearchingWebsites:
+    type: BasicPlistTweak
+    enabled: true
+    value: true
+  ShowButtonHints:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  AppStoreDebug:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  NotesDebugMode:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  BKDigitizerVisualizeTouches:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  BKHideAppleLogoOnLaunch:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  EnableWakeGestureHaptic:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  PlaySoundOnPaste:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  AnnounceAllPastes:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  DisableCollectionViewPrefetching:
+    type: BasicPlistTweak
+    enabled: false
+    value: -2
+  DisableSwiftUIScrollPrefetch:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  TableViewCellPrefetchingModeResearch:
+    type: BasicPlistTweak
+    enabled: false
+    value: -1
+  DuoLimitedResizingApp:
+    type: DuoLimitedResizingApp
+    enabled: false
+    value: ''
+  UIKitC2LowRefreshRateEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  KeyboardImageCaching:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SystemReduceMotion:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SystemReduceTransparency:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SystemAutoplayAnimatedImages:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SystemAutoplayMessageEffects:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SystemAttentionAware:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SystemLiveSpeech:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  HomeScreenReduceMotion:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SystemRCSBusinessMessages:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SystemSiriSharingSuggestions:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SystemMessageSummarization:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  HandoffAdvertisingCandidate:
+    type: HandoffPreferenceTweak
+    enabled: false
+    value: null
+  SystemLockScreenMessaging:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  BGAppKillDemo:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SpotlightMetricsWriting:
+    type: TriStateBooleanPlistTweak
+    enabled: true
+    value: true
+  ICloudBackgroundTaskScheduling:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SwiftUIPersistentLazyStackCache:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SwiftUIHitTestingCache:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SwiftUIDisableAsyncRendering:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SwiftUIGestureContainers:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SwiftUIUniversalGestureRelationships:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SwiftUIDisableRemoteEffects:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SwiftUIEnableUnifiedLayoutResearch:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SwiftUINewScrollEdgeEffectTag:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  DisableMailSearchReceiver:
+    type: MailSearchReceiverPreference
+    enabled: true
+    value: false
+  DeferMailSearchTaskBaseDate:
+    type: MailSearchTaskBaseDate
+    enabled: false
+    value: true
+  AllowScreenShot:
+    type: TriStateBooleanPlistTweak
+    enabled: true
+    value: true
+  CanExceedEUVolumeLimit:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  HeadphoneVolumeLimit:
+    type: NestedNumericPreference
+    enabled: false
+    value: 1.0
+  ReindexAttemptsWithoutProgress:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0
+  AVTUIGlobalPreferencesFlushStickersCache:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  AVTAvatarUIFlushThumbnailCache:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  BlockAllAppSiriSuggestions:
+    type: InstalledAppSuggestionsBlacklist
+    enabled: true
+    value: true
+  ShowSystemServicesLocationIcon:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SpotlightLaunchWatchdogTimeout:
+    type: NestedNumericPreference
+    enabled: false
+    value: 60
+  AppAndAccessoryAnalyticsAllowedRemoval:
+    type: TriStateBooleanPlistTweak
+    enabled: true
+    value: true
+  LogAllIOErrors:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  DeferDiagnosticExtensionTracker:
+    type: DiagnosticTrackerDates
+    enabled: false
+    value: true
+  SPUISearchFirstTimeShowCount:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0
+  PersonalizedAdsDefaulted:
+    type: TriStateBooleanPlistTweak
+    enabled: true
+    value: false
+  UseAppstoredUpdates2:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  UIViewGlassLegibilitySetting:
+    type: GlassLegibilityTweak
+    enabled: false
+    value: 0
+  PrototypeSettingsEnabled:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  ActivePrototypingEnabled:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  ClearPrototypeCachesForMigration:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  DisableLiveActivities:
+    type: TriStateBooleanPlistTweak
+    enabled: true
+    value: false
+  disableAnimations:
+    type: TriStateBooleanPlistTweak
+    enabled: true
+    value: false
+  DisableSnapshots:
+    type: TriStateBooleanPlistTweak
+    enabled: true
+    value: false
+  DisableTimelines:
+    type: TriStateBooleanPlistTweak
+    enabled: true
+    value: false
+  DisablePlaceholders:
+    type: TriStateBooleanPlistTweak
+    enabled: true
+    value: false
+  LayerSnapshotter_USE_CAML:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  DelayRendererStartup:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  showInternalWidgets:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SwiftUIGlassGroupEnabled:
+    type: TriStateBooleanPlistTweak
+    enabled: false
+    value: null
+  SBComingFromUserPowerDown:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  UseAlternateGlassColorMatrix:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  EmulateFallbackTreatment:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  ForceCARendering:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumUseHDRGainMultiply:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumEnableKeyboardExteriorEffects:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumEnableDockExteriorEffects:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumEnableReducedShadowVibrancy:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumForceDarkShadow:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SolariumDisableFocusForegroundEffects:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  SwiftUIGlassAppearanceAdjustments:
+    type: BasicPlistTweak
+    enabled: true
+    value: true
+  SwiftUIGlassTransitionAdjustments:
+    type: BasicPlistTweak
+    enabled: true
+    value: true
+  SwiftUIGlassBlurRadius:
+    type: BasicPlistTweak
+    enabled: false
+    value: 10.0
+  SwiftUIGlassAppearanceScale:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  SwiftUIGlassSpringDuration:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  SwiftUIGlassSpringBounce:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  SwiftUIGlassDelayFactor:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  SwiftUIGlassMinDelay:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  SwiftUIGlassMaxDelay:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0.0
+  SBDisableAutoDim:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBDontLockEver:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  HWKeyboardCapsLockRomanSwitch:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  GesturesEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  RivenKeyboard:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SplitHWRKeyboardEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  KeyboardContinuousPathEnabled:
+    type: ExperimentalBooleanPlistTweak
+    enabled: true
+    value: true
+  LogFileStorageCount:
+    type: BasicPlistTweak
+    enabled: false
+    value: 6
+  HarvestTraceOnDiskOnly:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBEnableAlwaysOn:
+    type: ExperimentalBooleanPlistTweak
+    enabled: false
+    value: null
+  SBBottomLeftCornerGestureTouchTypes:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0
+  SBBottomRightCornerGestureTouchTypes:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0
+  SBGestureRequiresEducationCorner:
+    type: BasicPlistTweak
+    enabled: false
+    value: 0
+  SmartInvertSystemUI:
+    type: BasicPlistTweak
+    enabled: false
+    value: true
+  Daemons:
+    type: DaemonPlistTweak
+    enabled: true
+    value:
+      com.apple.diagnosticd: false
+      com.apple.diagnosticextensionsd: false
+      com.apple.diagnosticservicesd: false
+      com.apple.diagnosticspushd: false
+      com.apple.symptomsd-diag: false
+      com.apple.sysdiagnose: false
+      com.apple.sysdiagnose.darwinos: false
+      com.apple.sysdiagnose_helper: false
+      com.apple.UsageTrackingAgent: false
+      com.apple.promotedcontentd: false
+      com.apple.adprivacyd: false
+      com.apple.adservicesd: false
+      com.apple.feedbackd: false
+      com.apple.settings-statsd: false
+      com.apple.wifianalyticsd: false
+      com.apple.analyticsd: false
+      com.apple.analyticsd.admin: false
+      com.apple.analyticsd.events: false
+      com.apple.audioanalyticsd: false
+      com.apple.ecosystemanalyticsd: false
+      com.apple.insightd: false
+      com.apple.metricsd: false
+      com.apple.StatisticalDiagnosticService: false
+      com.apple.wirelessdiagnostics: false
+      com.apple.AppInstallationMetrics: false
+      com.apple.geoanalyticsd: false
+      com.apple.hangtelemetryd: false
+      com.apple.wirelessinsightsd: false
+      com.apple.cloudtelemetryd: false
+      com.apple.libsqlite3.dbtelemetryd: false
+      com.apple.diagnosticscheckupd: false
+      com.apple.sharereportingd: false
+      com.apple.symptomsd-darwin: false
+      com.apple.inputanalyticsd: false
+      com.apple.metrickitd: false
+      com.apple.securityuploadd: false
+      com.apple.powerdatad: false
+      com.apple.enhancedloggingd: false
+      com.apple.locationaccessstored: false
+      com.apple.privacyaccountingd: false
+      com.apple.parsec-fbf: false
+      com.apple.Maps.geocorrectiond: false
+      com.apple.recentsd: false
+      com.apple.ReportCrash: false
+      com.apple.ReportCrash.Jetsam: false
+      com.apple.ReportMemoryException: false
+      com.apple.OTACrashCopier: false
+      com.apple.aslmanager: false
+      com.apple.coresymbolicationd: false
+      com.apple.crash_mover: false
+      com.apple.crashreportcopymobile: false
+      com.apple.DumpBasebandCrash: false
+      com.apple.DumpPanic: false
+      com.apple.logd: false
+      com.apple.logd.admin: false
+      com.apple.logd.events: false
+      com.apple.logd.watchdog: false
+      com.apple.logd_helper: false
+      com.apple.logd_reporter: false
+      com.apple.logd_reporter.report_statistics: false
+      com.apple.system.logger: false
+      com.apple.hangreporter: false
+      com.apple.hangtracerd: false
+      com.apple.spindump: false
+      com.apple.tailspind: false
+      com.apple.syslogd: false
+      com.apple.signpost.signpost_reporter: false
+      com.apple.pluginkit.pkreporter: false
+      com.apple.ProxiedCrashCopier: false
+      com.apple.ProxiedCrashCopier.ProxyingDevice: false
+      com.apple.ReportSystemMemory: false
+      com.apple.wifilogd: false
+      com.apple.tipsd: false
+      com.apple.mobile.softwareupdated: false
+      com.apple.OTATaskingAgent: false
+      com.apple.softwareupdateservicesd: false
+      com.apple.mobile.NRDUpdated: false
+      com.apple.rtcreportingd: false
+      com.apple.triald: false
+      com.apple.attributionkitd: false
+      com.apple.accessibility.axAuditDaemon.deviceservice: false
+      com.apple.batteryintelligenced: false
+      com.apple.anomalydetectiond: false
+      com.apple.fitnessintelligenced: false
+      com.apple.mlhostd: false
+      com.apple.biomesyncd: false
+      com.apple.appmanagedfeaturesd: false
+      com.apple.eligibilityd: false
+      com.apple.icloudsubscriptionoptimizerd: false
+      com.apple.newsd: false
+      com.apple.gamekitservice: false
+      com.apple.shazamd: false
+      com.apple.videosubscriptionsd: false
+      com.apple.gamed: false
+      com.apple.racoon: false
+      com.apple.wapic: false
+      com.apple.wifi.wapic: false
+      com.apple.printd: false
+      com.apple.duetexpertd: false
+      com.apple.coreduetd: false
+      com.apple.DuetHeuristic-BM: false
+      com.apple.DuetHeuristic-BM.Baseband: false
+      com.apple.parsecd: false
+      com.apple.assistant_service: false
+      com.apple.assistantd: false
+      com.apple.voiced: false
+      com.apple.mocksynclocationd: false
+      com.apple.followupd: false
+      com.apple.itunescloudd: false
+      com.apple.familycircled: false
+      com.apple.familynotificationd: false
+      com.apple.symptomsd: false
+      com.apple.symptomsd-app: false
+      com.apple.sociald: false
+      com.apple.activitysharingd: false
+      com.apple.proactiveeventtrackerd: false
+      com.apple.biomed: false
+      com.apple.modelmanagerd: false
+      com.apple.mediaartworkd: false
+      com.apple.announced: false
+      com.apple.swiftuitracingsupport.xpc: false
+      com.apple.businessservicesd: false
+      com.apple.amsondevicestoraged: false
+      com.apple.asktod: false
+      com.apple.intelligencetasksd: false
+      com.apple.bookassetd: false
+      com.apple.bookdatastored: false
+      com.apple.callverificationd: false
+      com.apple.progressd: false
+      com.apple.contacts.donation-agent: false
+      com.apple.facemetricsd: false
+      com.apple.activityawardsd: false
+      com.apple.gamepolicyd: false
+      com.apple.gamesaved: false
+      com.apple.healthd: false
+      com.apple.healtheventsd: false
+      com.apple.homeenergyd: false
+      com.apple.homeeventsd: false
+      com.apple.icloudmailagent: false
+      com.apple.jetpackassetd: false
+      com.apple.maps.destinationd: false
+      com.apple.medialibraryd: false
+      com.apple.mediasetupd: false
+      com.apple.avatarsd: false
+      com.apple.shazameventsd: false
+      com.apple.managedconfiguration.passcodenagd: false
+      com.apple.photoanalysisd: false
+      com.apple.callhistoryd: false
+      com.apple.synapse.contentlinkingd: false
+      com.apple.relatived: false
+      com.apple.accessibility.axremoted: false
+      com.apple.locationpushd: false
+      com.apple.riskdatad: false
+      com.apple.safarifetcherd: false
+      com.apple.Safari.SafeBrowsing.Service: false
+      com.apple.safetyalertsd: false
+      com.apple.safetycheckd: false
+      com.apple.sensorkitd: false
+      com.apple.cksharingmanagementd: false
+      com.apple.callintelligenced: false
+      com.apple.soundanalysisd: false
+      com.apple.speechmodeltrainingd: false
+      com.apple.sportsd: false
+      com.apple.stickersd: false
+      com.apple.reversetemplated: false
+      com.apple.naturallanguaged: false
+      com.apple.watchlistd: false
+      com.apple.webkit.webpushd: false
+      com.apple.webkit.adattributiond: false
+      com.apple.wifivelocityd: false
+      com.apple.nanobackupd: false
+      com.apple.ospredictiond: false
+      com.apple.betaenrollmentd: false
+      com.apple.carkitd: false
+      com.apple.storekitd: false
+      com.apple.geod: false
+      com.apple.Maps.mapspushd: false
+      com.apple.mediaplaybackd: false
+      com.apple.Safari.History: false
+      com.apple.wcd: false
+      com.apple.messagesescrowd: false
+  ClearScreenTimeAgentPlist:
+    type: NullifyFileTweak
+    enabled: false
+GNUGGET_VERSION: 10.1.1
+exported: true
+exported_at: 1798267720
