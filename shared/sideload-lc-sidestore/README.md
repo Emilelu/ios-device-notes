@@ -99,6 +99,8 @@ Two layers:
 
 ### When the daily shortcut fails
 
+**2026-12-27 iPad field note:** the two screenshots show the daily 06:00 automation failing with 「iPad がロックされているため “LiveContainer” を開けませんでした」 and `Unable to launch com.kdt.livecontainer.CYZ9JS777D because the device was not, or could not be, unlocked`. That is the locked-device row below, not a VPN/session error. Shortcut action changes cannot cure it: change the trigger to a time the iPad is normally unlocked (or a trigger that only fires while it is unlocked), not a fixed 06:00 while it is asleep.
+
 The daily automation can fail while a manual **Refresh Apps** inside SideStore succeeds. The failure is usually visible in the newest `console_*.log` under `Documents/SideStore/Documents/ConsoleLogs/` in the LiveContainer container. Signatures seen here on 2026-12-26:
 
 | Log signature | Cause | Fix |
