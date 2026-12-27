@@ -138,3 +138,9 @@ v10 was an intermediate test, not the final state: leaving duetexpertd disabled 
 ## 2026-12-27 Weather widget: com.apple.geod
 
 After v11 (169/181 disabled), the Home Screen Weather widget showed ““天气” は使用不可”. weatherd / WeatherWidget / locationd were running; `com.apple.geod` (`Disable Maps Background Service`) was still disabled (true). v12 = v11 with `com.apple.geod: true -> false`; applied and user confirms the Weather widget recovered. So `com.apple.geod` must stay enabled too. v12 final: 168/181 daemons disabled; must stay enabled: UsageTrackingAgent, coreduetd, biomed, duetexpertd, geod.
+
+
+## 2026-12-27 IKEv2 VPN: com.apple.racoon
+
+GoldenNugget had `com.apple.racoon` (VPN group) set to true (disabled) — this is the IKEv2/IPsec VPN daemon. Found when checking which daemons could block IKEv2. v13 = v12 with `com.apple.racoon: true -> false`; applied 18:37 via `ipad-vpn-ikev2-fix-v13-2026-12-27` (dry-run first: 1 change, then 0 after apply). v13 final: 167/181 daemons disabled; must stay enabled: UsageTrackingAgent, coreduetd, biomed, duetexpertd, geod, racoon.
+

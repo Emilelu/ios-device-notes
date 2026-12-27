@@ -54,3 +54,9 @@ v9 disabled coreduetd+duetexpertd+biomesyncd -> stopped. v10 re-enabled coreduet
 
 ## 2026-12-27 weather widget fix: com.apple.geod
 After v11, Weather widget showed "“天气” は使用不可"; weatherd/WeatherWidget running. v12 enabled com.apple.geod (true -> false) -> user confirms widget recovered. Final v12: 168/181 daemons disabled; geod must stay enabled.
+
+
+## 2026-12-27 IKEv2 VPN: com.apple.racoon
+
+GoldenNugget had `com.apple.racoon` (VPN group) set to true (disabled) — this is the IKEv2/IPsec VPN daemon. Found when checking which daemons could block IKEv2. v13 = v12 with `com.apple.racoon: true -> false`; applied 18:37 via `ipad-vpn-ikev2-fix-v13-2026-12-27` (dry-run first: 1 change, then 0 after apply). v13 final: 167/181 daemons disabled; must stay enabled: UsageTrackingAgent, coreduetd, biomed, duetexpertd, geod, racoon.
+

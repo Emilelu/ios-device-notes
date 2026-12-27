@@ -1563,7 +1563,7 @@ tweaks:
       com.apple.shazamd: true
       com.apple.videosubscriptionsd: true
       com.apple.gamed: true
-      com.apple.racoon: true
+      com.apple.racoon: false
       com.apple.wapic: true
       com.apple.wifi.wapic: true
       com.apple.printd: true
