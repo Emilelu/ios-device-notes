@@ -2,7 +2,7 @@
 
 **Device / OS:** iPad Pro 11-inch (`iPad8,3`), iPadOS 26.7.5 (23H250). Model and OS only; identifiers omitted.
 **GoldenNugget:** 10.1.1
-**Final preset (2026-12-27 03:52):** [files/goldennugget-corrected-preset.yaml](files/goldennugget-corrected-preset.yaml) - 169 of 181 daemons disabled. Must stay enabled: `com.apple.UsageTrackingAgent`, `com.apple.coreduetd`, `com.apple.biomed`, `com.apple.duetexpertd` (hidden-app fix). `com.apple.biomesyncd` stays disabled.
+**Final preset (2026-12-27 18:00):** [files/goldennugget-corrected-preset.yaml](files/goldennugget-corrected-preset.yaml) - 168 of 181 daemons disabled. Must stay enabled: `com.apple.UsageTrackingAgent`, `com.apple.coreduetd`, `com.apple.biomed`, `com.apple.duetexpertd` (hidden-app fix), `com.apple.geod` (Weather widget). `com.apple.biomesyncd` stays disabled.
 
 ## Symptom
 
@@ -133,3 +133,8 @@ After biomed was identified, restored the previous daemon-disable set (goldennug
 v9 = v8 with coreduetd + duetexpertd + biomesyncd set to true (disabled) -> user: iPad stopped counting. v10 = v9 but coreduetd false (re-enabled), duetexpertd and biomesyncd still disabled -> user: counting restored. Therefore coreduetd is a second required daemon for Screen Time local recording; duetexpertd and biomesyncd are not required by Screen Time.
 
 v10 was an intermediate test, not the final state: leaving duetexpertd disabled re-breaks the hidden-app bug above. v11 = v10 with duetexpertd false (re-enabled), biomesyncd stays disabled -> FINAL: 169 of 181 daemons disabled. Must stay enabled: UsageTrackingAgent, coreduetd, biomed, duetexpertd; biomesyncd stays disabled. Applied 2026-12-27 03:52 via ipad-screentime-fix-v11-2026-12-27; goldennugget-corrected-preset.yaml was overwritten to v11.
+
+
+## 2026-12-27 Weather widget: com.apple.geod
+
+After v11 (169/181 disabled), the Home Screen Weather widget showed ““天气” は使用不可”. weatherd / WeatherWidget / locationd were running; `com.apple.geod` (`Disable Maps Background Service`) was still disabled (true). v12 = v11 with `com.apple.geod: true -> false`; applied and user confirms the Weather widget recovered. So `com.apple.geod` must stay enabled too. v12 final: 168/181 daemons disabled; must stay enabled: UsageTrackingAgent, coreduetd, biomed, duetexpertd, geod.

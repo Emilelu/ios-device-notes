@@ -51,3 +51,6 @@ v9 disabled coreduetd+duetexpertd+biomesyncd -> iPad stopped counting. v10 re-en
 
 ## 2026-12-27 v11 FINAL
 v9 disabled coreduetd+duetexpertd+biomesyncd -> stopped. v10 re-enabled coreduetd only -> restored. v10 was intermediate: duetexpertd stays enabled for the hidden-app fix. v11 = v10 with duetexpertd re-enabled, biomesyncd still disabled -> final 169/181 disabled. Applied 03:52 via ipad-screentime-fix-v11-2026-12-27; goldennugget-corrected-preset.yaml is now v11.
+
+## 2026-12-27 weather widget fix: com.apple.geod
+After v11, Weather widget showed "“天气” は使用不可"; weatherd/WeatherWidget running. v12 enabled com.apple.geod (true -> false) -> user confirms widget recovered. Final v12: 168/181 daemons disabled; geod must stay enabled.

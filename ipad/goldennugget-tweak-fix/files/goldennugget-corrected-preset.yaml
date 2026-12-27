@@ -1644,7 +1644,7 @@ tweaks:
       com.apple.betaenrollmentd: true
       com.apple.carkitd: true
       com.apple.storekitd: true
-      com.apple.geod: true
+      com.apple.geod: false
       com.apple.Maps.mapspushd: true
       com.apple.mediaplaybackd: false
       com.apple.Safari.History: true
