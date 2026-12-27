@@ -161,3 +161,7 @@ Ready-to-paste note: [`files/renewal-note-template.md`](files/renewal-note-templ
 ## Files
 
 - [`files/renewal-note-template.md`](files/renewal-note-template.md) — the Notes text (7-day refresh routine + how the certificate renews itself)
+
+## Dual-VPN auto-refresh (hide.me IKEv2 + LocalDevVPN)
+
+2026-12-27: the 14-step dual-VPN variant of Refresh All Apps and the free hide.me IKEv2 setup — see [dual-vpn-autorefresh.md](dual-vpn-autorefresh.md).
