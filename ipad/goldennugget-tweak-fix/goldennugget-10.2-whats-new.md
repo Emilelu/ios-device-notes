@@ -25,3 +25,9 @@ For our iPad (v13 preset, 167/181 daemons disabled): the 97 new daemons are not 
 推荐先吃 Reports & Diagnostics 的 46 个（遥测/日志）和 System Services 里的广告相关 4 个（adtrackingd, ap_adprivacyd,
 ap_adservicesd, ap_promotedcontentd）+ applessdstatistics；Risky 17 个别碰（screentimeagent/screentimed 会破坏 Screen Time）。
 devicecheckd 说明提到可能影响 DeviceCheck / app attestation，谨慎。
+
+## 10.2 可安全启用（不影响正常功能）
+
+46 Reports & Diagnostics 全量 + System Services 中以下 17 个 = 63 个: adtrackingd, ap_adprivacyd, ap_adservicesd, ap_promotedcontentd, applessdstatistics, aggregated, aggregated_addaily, daily, agxgpu_raw_counter, gpu_raw_counter, dprivacyd, dt_fetchsymbolsd, hangdetectiond, spindump_agent, symptomsd_distributed, symptomsd_helper, triald_system
+
+（这些只停统计/遥测/计数类；其余 17 个 System Services 会碰小功能或说明含糊，17 个 Risky 不动；3 个新 tweak 不属于“不影响正常功能”。）

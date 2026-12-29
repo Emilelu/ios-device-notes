@@ -146,5 +146,5 @@ GoldenNugget had `com.apple.racoon` (VPN group) set to true (disabled) — this 
 
 ## 2026-12-29 GoldenNugget 10.2 — what is new
 
-10.2 adds 97 daemons (195 → 292) and 3 tweak entries (incl. new Section.SUPERVISION): [goldennugget-10.2-whats-new.md](goldennugget-10.2-whats-new.md).
+10.2 adds 97 daemons (195 → 292) and 3 tweak entries (incl. new Section.SUPERVISION): [goldennugget-10.2-whats-new.md](goldennugget-10.2-whats-new.md)；安全可调清单 [goldennugget-10.2-safe-daemons.txt](goldennugget-10.2-safe-daemons.txt).
 
