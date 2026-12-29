@@ -150,3 +150,7 @@ GoldenNugget had `com.apple.racoon` (VPN group) set to true (disabled) — this 
 
 2026-12-29 15:01 已应用 v14（[files/goldennugget-10.2-safe65-v14-2026-12-29.yaml](files/goldennugget-10.2-safe65-v14-2026-12-29.yaml)）：v13 + 65 个新安全 daemon 全部设为 disabled（Daemons 246 项：232 true / 14 false）。apply 成功并重启；post-apply dry-run：ready=true、changes=0、entries=280。10.2 的 apply 初次报 `restore failed (device error code 1)`（10.1.1 也复现），关闭「查找我的 iPad」后成功。
 
+## 2026-12-29 10.2 apply 的副作用：iOS 26 整份覆盖 preference plist
+
+用户反馈：每次 GoldenNugget apply 后系统时间被改回 24 小时制、键盘设置被改掉、每周第一天被重置为周日。根因：10.2 的 iOS 26.x apply 走 plain sparse restore；tweak_compiler 用 `plistlib.dumps(values)` 拼出只含该 tweak 写入 key 的整份文件，直接覆盖设备上的同名 plist。只有 iOS 27 的 `_prepare_preference_merges` 会读 baseline 合并，iOS 26 分支没有 baseline merge（10.1.1 相同）。v14 的 `plist_writers` 中写公共 plist 的 tweak：`.GlobalPreferences.plist` ← `IgnoreSolariumLinkedOnCheck`、`DisableSearchingWebsites`；`com.apple.Preferences.plist` ← `AppAndAccessoryAnalyticsAllowedRemoval`；`com.apple.keyboard.ContinuousPath.plist` ← `KeyboardContinuousPathEnabled`。backup_cache/master 里 `com.apple.Preferences.plist` 只剩 250 B / 1 key，`.GlobalPreferences.plist` 只剩 287 B / 7 key（其它 key 被抹掉，24 小时制/键盘/周起始日随之丢失）。规避：把上述 tweak 设为 not used 再 apply；否则每次 apply 会再次重置这三项设置。
+
