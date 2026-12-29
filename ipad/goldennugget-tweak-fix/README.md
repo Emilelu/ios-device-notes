@@ -154,3 +154,12 @@ GoldenNugget had `com.apple.racoon` (VPN group) set to true (disabled) — this 
 
 用户反馈：每次 GoldenNugget apply 后系统时间被改回 24 小时制、键盘设置被改掉、每周第一天被重置为周日。根因：10.2 的 iOS 26.x apply 走 plain sparse restore；tweak_compiler 用 `plistlib.dumps(values)` 拼出只含该 tweak 写入 key 的整份文件，直接覆盖设备上的同名 plist。只有 iOS 27 的 `_prepare_preference_merges` 会读 baseline 合并，iOS 26 分支没有 baseline merge（10.1.1 相同）。v14 的 `plist_writers` 中写公共 plist 的 tweak：`.GlobalPreferences.plist` ← `IgnoreSolariumLinkedOnCheck`、`DisableSearchingWebsites`；`com.apple.Preferences.plist` ← `AppAndAccessoryAnalyticsAllowedRemoval`；`com.apple.keyboard.ContinuousPath.plist` ← `KeyboardContinuousPathEnabled`。backup_cache/master 里 `com.apple.Preferences.plist` 只剩 250 B / 1 key，`.GlobalPreferences.plist` 只剩 287 B / 7 key（其它 key 被抹掉，24 小时制/键盘/周起始日随之丢失）。规避：把上述 tweak 设为 not used 再 apply；否则每次 apply 会再次重置这三项设置。
 
+## 2026-12-29 修复验证：iOS 26 apply 合并 baseline（不设 Not Used）
+
+成功保留三项设置的方案（用户确认 24 小时制、键盘、周起始日都保留）：
+
+- 用 `pymobiledevice3 backup2 backup ... --only-regex ...` 抓当前偏好设置 baseline；按 `sha1(location.value).plist` 映射到 `D:/Files/Projects/gn102_pref_baseline/mapped`（16 个文件，含 HomeDomain `.GlobalPreferences.plist` 14 keys：`AppleICUForce12HourTime`、`AppleFirstWeekday`、`AppleKeyboards`；ManagedPreferences `.GlobalPreferences.plist` 11 keys；`com.apple.Preferences.plist` 139 keys）。
+- 给 `gn102_repo/src/controllers/tweak_compiler.py` 加 `_merge_preference_baseline`：iOS < 27 且未发生 keyed removal 时，写回前把 tweak values 深度合并进 baseline；普通 plist、managed/native `.GlobalPreferences` 三处都应用。补丁：[files/goldennugget-10.2-ios26-preference-merge.patch](files/goldennugget-10.2-ios26-preference-merge.patch)。
+- 用 10.2 源码入口（system Python 3.14 + simpleidevice 1.4.3）带 `GN102_PREF_BASELINE` 环境变量 apply：成功并重启；LastApply 仍为 280 entries、Daemons 232/246 true；用户确认 24 小时制、键盘、周起始日未重置。
+- 注意：baseline 是快照；下次 apply 前若改过设置，先重新抓一份 baseline。只适用于本地源码入口（打包的 exe 无此补丁）。
+
