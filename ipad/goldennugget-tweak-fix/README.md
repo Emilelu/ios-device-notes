@@ -144,3 +144,7 @@ After v11 (169/181 disabled), the Home Screen Weather widget showed ““天气
 
 GoldenNugget had `com.apple.racoon` (VPN group) set to true (disabled) — this is the IKEv2/IPsec VPN daemon. Found when checking which daemons could block IKEv2. v13 = v12 with `com.apple.racoon: true -> false`; applied 18:37 via `ipad-vpn-ikev2-fix-v13-2026-12-27` (dry-run first: 1 change, then 0 after apply). v13 final: 167/181 daemons disabled; must stay enabled: UsageTrackingAgent, coreduetd, biomed, duetexpertd, geod, racoon.
 
+## 2026-12-29 GoldenNugget 10.2 — what is new
+
+10.2 adds 97 daemons (195 → 292) and 3 tweak entries (incl. new Section.SUPERVISION): [goldennugget-10.2-whats-new.md](goldennugget-10.2-whats-new.md).
+
