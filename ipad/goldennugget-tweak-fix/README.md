@@ -1,7 +1,7 @@
 ﻿# GoldenNugget iPad fixes: blank widgets, Stage Manager, hidden apps, TIM black screen, Screen Time
 
 **Device / OS:** iPad Pro 11-inch (`iPad8,3`), iPadOS 26.7.5 (23H250). Model and OS only; identifiers omitted.
-**GoldenNugget:** 10.1.1
+**GoldenNugget:** 10.1.1 → 10.2（2026-12-29）
 **Final preset (2026-12-27 18:00):** [files/goldennugget-corrected-preset.yaml](files/goldennugget-corrected-preset.yaml) - 168 of 181 daemons disabled. Must stay enabled: `com.apple.UsageTrackingAgent`, `com.apple.coreduetd`, `com.apple.biomed`, `com.apple.duetexpertd` (hidden-app fix), `com.apple.geod` (Weather widget). `com.apple.biomesyncd` stays disabled.
 
 ## Symptom
@@ -146,5 +146,7 @@ GoldenNugget had `com.apple.racoon` (VPN group) set to true (disabled) — this 
 
 ## 2026-12-29 GoldenNugget 10.2 — what is new
 
-10.2 adds 97 daemons (195 → 292) and 3 tweak entries (incl. new Section.SUPERVISION): [goldennugget-10.2-whats-new.md](goldennugget-10.2-whats-new.md)；安全可调清单 [goldennugget-10.2-safe-daemons.txt](goldennugget-10.2-safe-daemons.txt).
+10.2 adds 97 daemons (205 → 302) and 3 tweak entries (incl. new Section.SUPERVISION): [goldennugget-10.2-whats-new.md](goldennugget-10.2-whats-new.md)；安全可调清单 [goldennugget-10.2-safe-daemons.txt](goldennugget-10.2-safe-daemons.txt).
+
+2026-12-29 15:01 已应用 v14（[files/goldennugget-10.2-safe65-v14-2026-12-29.yaml](files/goldennugget-10.2-safe65-v14-2026-12-29.yaml)）：v13 + 65 个新安全 daemon 全部设为 disabled（Daemons 246 项：232 true / 14 false）。apply 成功并重启；post-apply dry-run：ready=true、changes=0、entries=280。10.2 的 apply 初次报 `restore failed (device error code 1)`（10.1.1 也复现），关闭「查找我的 iPad」后成功。
 
